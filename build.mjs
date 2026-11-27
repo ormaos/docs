@@ -353,6 +353,12 @@ function argLabel(a) {
   const value = a.value ? ` ${a.nargs === "?" ? `[${a.value}]` : a.value}` : "";
   return flag + value;
 }
+// argparse indents the continuation lines of a usage under "usage: ".
+const usageText = (u) => u.replace(/^usage: /, "").replace(/\n {7}/g, "\n");
+const sentence = (t) => (t && !/[.!?)]$/.test(t) ? `${t}.` : t || "");
+function argHelp(a) {
+  return sentence(a.help) + (a.choices ? ` One of: ${a.choices.join(", ")}.` : "") + (a.repeatable ? " Can be given more than once." : "");
+}
 function argDefault(a) {
   if (a.default === null || a.default === false || (Array.isArray(a.default) && !a.default.length)) return "";
   return String(a.default);
@@ -363,21 +369,21 @@ function cliHtml(name) {
     .filter((a) => !a.flags.includes("-h"))
     .map(
       (a) =>
-        `<tr><td><code>${esc(argLabel(a))}</code></td><td>${esc(a.help || "")}${a.choices ? ` One of: ${a.choices.map((c) => `<code>${esc(c)}</code>`).join(", ")}.` : ""}${a.repeatable ? " Can be given more than once." : ""}</td><td>${argDefault(a) ? `<code>${esc(argDefault(a))}</code>` : ""}</td></tr>`,
+        `<tr><td><code>${esc(argLabel(a))}</code></td><td>${esc(sentence(a.help))}${a.choices ? ` One of: ${a.choices.map((c) => `<code>${esc(c)}</code>`).join(", ")}.` : ""}${a.repeatable ? " Can be given more than once." : ""}</td><td>${argDefault(a) ? `<code>${esc(argDefault(a))}</code>` : ""}</td></tr>`,
     )
     .join("");
   return (
     `<div class="cli-ref">` +
-    `<pre class="usage"><code>${esc(v.usage.replace(/^usage: /, ""))}</code></pre>` +
+    `<pre class="usage"><code>${esc(usageText(v.usage))}</code></pre>` +
     `<div class="table-wrap"><table><thead><tr><th>Argument</th><th>From the parser</th><th>Default</th></tr></thead><tbody>${rows}</tbody></table></div>` +
     `</div>`
   );
 }
 function cliMarkdown(name) {
   const v = verbOf(name);
-  let md = "```text\n" + v.usage.replace(/^usage: /, "") + "\n```\n\n| Argument | From the parser | Default |\n|---|---|---|\n";
+  let md = "```text\n" + usageText(v.usage) + "\n```\n\n| Argument | From the parser | Default |\n|---|---|---|\n";
   for (const a of v.arguments.filter((a) => !a.flags.includes("-h"))) {
-    const help = (a.help || "") + (a.choices ? ` One of: ${a.choices.join(", ")}.` : "") + (a.repeatable ? " Can be given more than once." : "");
+    const help = argHelp(a);
     md += `| \`${argLabel(a)}\` | ${help.replace(/\|/g, "\\|")} | ${argDefault(a) ? `\`${argDefault(a)}\`` : ""} |\n`;
   }
   return md.trimEnd();
