@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/logs.json",
+  "title": "ormaos logs document",
+  "description": "The JSON document of kind `logs` that ormaos 0.0.1 prints with --json (logs). Inferred from 9 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "by_level": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "dropped": {
+      "type": "integer"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "arguments": {
+            "type": "integer"
+          },
+          "at": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "file",
+              "fn",
+              "line"
+            ]
+          },
+          "calls": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "dropped": {
+            "type": "boolean"
+          },
+          "first": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "level_number": {
+            "type": "integer"
+          },
+          "logger": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "arguments",
+          "at",
+          "calls",
+          "count",
+          "dropped",
+          "first",
+          "level",
+          "level_number",
+          "logger",
+          "template"
+        ]
+      }
+    },
+    "kind": {
+      "type": "string"
+    },
+    "level_filter": {
+      "type": "null"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_shown": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "only_dropped": {
+      "type": "boolean"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recording": {
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "fn": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "address",
+            "file",
+            "fn",
+            "line"
+          ]
+        }
+      ]
+    },
+    "total": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "by_level",
+    "dropped",
+    "groups",
+    "kind",
+    "level_filter",
+    "limit",
+    "next",
+    "next_commands",
+    "not_shown",
+    "offset",
+    "only_dropped",
+    "program_data",
+    "recording",
+    "scope",
+    "total",
+    "version"
+  ]
+}

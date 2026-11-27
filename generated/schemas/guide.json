@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/guide.json",
+  "title": "ormaos guide document",
+  "description": "The JSON document of kind `guide` that ormaos 0.0.1 prints with --json (guide). Inferred from 2 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array"
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "text": {
+      "type": "string"
+    },
+    "this_python": {
+      "type": "object",
+      "properties": {
+        "can_record": {
+          "type": "boolean"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "choose_with": {
+          "type": "string"
+        },
+        "data_libraries": {
+          "type": "object",
+          "properties": {
+            "numpy": {
+              "type": "boolean"
+            },
+            "pandas": {
+              "type": "boolean"
+            },
+            "torch": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "numpy",
+            "pandas",
+            "torch"
+          ]
+        },
+        "http_clients": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "python": {
+          "type": "string"
+        },
+        "starts_in_child_processes": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "can_record",
+        "capabilities",
+        "choose_with",
+        "data_libraries",
+        "http_clients",
+        "python",
+        "starts_in_child_processes",
+        "values"
+      ]
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kind",
+    "next",
+    "next_commands",
+    "text",
+    "this_python",
+    "version"
+  ]
+}

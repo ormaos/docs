@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/agents_md.json",
+  "title": "ormaos agents_md document",
+  "description": "The JSON document of kind `agents_md` that ormaos 0.0.1 prints with --json (guide). Inferred from 1 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "changed": {
+      "type": "boolean"
+    },
+    "diff": {
+      "type": "string"
+    },
+    "file": {
+      "type": "null"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array"
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "snippet": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "changed",
+    "diff",
+    "file",
+    "kind",
+    "next",
+    "next_commands",
+    "snippet",
+    "version"
+  ]
+}

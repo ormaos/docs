@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/list.json",
+  "title": "ormaos list document",
+  "description": "The JSON document of kind `list` that ormaos 0.0.1 prints with --json (list). Inferred from 9 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_shown": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recordings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "integer"
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "complete": {
+            "type": "boolean"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "exceptions": {
+            "type": "integer"
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "io": {
+            "type": "integer"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "processes": {
+            "type": "integer"
+          },
+          "recording": {
+            "type": "string"
+          },
+          "running": {
+            "type": "boolean"
+          },
+          "signal": {
+            "type": "null"
+          },
+          "started": {
+            "type": "number"
+          },
+          "started_text": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "swallowed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "calls",
+          "command",
+          "complete",
+          "duration_s",
+          "exceptions",
+          "exit_code",
+          "io",
+          "mode",
+          "processes",
+          "recording",
+          "running",
+          "signal",
+          "started",
+          "started_text",
+          "state",
+          "swallowed"
+        ]
+      }
+    },
+    "root": {
+      "type": "string"
+    },
+    "total": {
+      "type": "integer"
+    },
+    "unreadable": {
+      "type": "array"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kind",
+    "limit",
+    "next",
+    "next_commands",
+    "not_shown",
+    "offset",
+    "program_data",
+    "recordings",
+    "root",
+    "total",
+    "unreadable",
+    "version"
+  ]
+}

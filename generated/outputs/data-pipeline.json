@@ -1,0 +1,50 @@
+[
+  {
+    "cmd": "python pipeline.py",
+    "exit": 0,
+    "stdout": "report.csv written: 4 regions\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run -- python pipeline.py",
+    "exit": 0,
+    "stdout": "report.csv written: 4 regions\n",
+    "stderr": "ormaos: r1 exit 0 in …: 1 Python process, 8 calls, 0 exceptions, 6 io\normaos: not collected: io: reads of the 1 file opened at pipeline.py:11: opened for reading, and no `read` call by Python code was seen on a file of that name: if it was read, that was inside C code (a file that is iterated, `for line in f`, `csv.reader`) (+2 more)\normaos: saved in .ormaos/r1, next: ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "1 recording in .ormaos, newest first\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 8 calls, 0 exceptions (0 swallowed), 6 io  python pipeline.py\nnext: ormaos show r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 8 calls, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python pipeline.py\ncode: git commit not read (the working directory is not inside a git repository)\nio: 6 events (file 6)\ndataframes: a DataFrame or Series was an argument or a result 10 times (rows, columns, dtypes and nulls: ormaos tree)\nnot collected: io: reads of the 1 file opened at pipeline.py:11: opened for reading, and no `read` call by Python code was seen on a file of that name: if it was read, that was inside C code (a file that is iterated, `for line in f`, `csv.reader`)\nnot collected: io: reads of the 1 file opened at pipeline.py:15: opened for reading, and no `read` call by Python code was seen on a file of that name: if it was read, that was inside C code (a file that is iterated, `for line in f`, `csv.reader`)\nnot collected: io: writes to the 1 file opened at pipeline.py:37: opened for writing, and no `write` call by Python code was seen on a file of that name: if it was written, that was inside C code (`print(..., file=f)`, `csv.writer`)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1 | ormaos io r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 0 exceptions (0 swallowed, 0 uncaught)\nnext: ormaos tree r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 <module>() -> NoneType  pipeline.py:1  …  io 6  calls below: 1\n  r1:c2 main() -> NoneType  pipeline.py:40  …  io 6  calls below: 6\n    r1:c3 load_orders(path: pathlib.PosixPath) -> DataFrame[200x4]  pipeline.py:10  …  io 4\n          returned: 200 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 5 null\n    r1:c4 load_customers(path: pathlib.PosixPath) -> DataFrame[40x3]  pipeline.py:14  …  io 1\n          returned: 40 rows x 3 columns: customer_id string 0 null, name str 0 null, region str 0 null\n    r1:c5 drop_unpriced(orders: DataFrame[200x4]) -> DataFrame[195x4]  pipeline.py:18  …\n          orders: 200 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 5 null\n          returned: 195 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null\n    r1:c6 join_customers(orders: DataFrame[195x4], customers: DataFrame[40x3]) -> DataFrame[178x6]  pipeline.py:27  …\n          orders: 195 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null\n          customers: 40 rows x 3 columns: customer_id string 0 null, name str 0 null, region str 0 null\n          returned: 178 rows x 6 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null, name str 0 null, region str 0 null\n    r1:c7 revenue_by_region(joined: DataFrame[178x6]) -> DataFrame[4x2]  pipeline.py:31  …\n          joined: 178 rows x 6 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null, name str 0 null, region str 0 null\n          returned: 4 rows x 2 columns: region str 0 null, amount float64 0 null\n    r1:c8 write_report(report: DataFrame[4x2], path: pathlib.PosixPath) -> NoneType  pipeline.py:36  …  io 1\n          report: 4 rows x 2 columns: region str 0 null, amount float64 0 null\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 6 io events (file 6)\n  1x file open /sys/fs/cgroup/cpu.max (read) -> raised  at pipeline.py:11 in load_orders  [r1:i1]\n  1x file open /sys/fs/cgroup/cpu/cpu.cfs_quota_us (read) -> raised  at pipeline.py:11 in load_orders  [r1:i2]\n  1x file open /sys/fs/cgroup/cpu/cpu.cfs_period_us (read) -> raised  at pipeline.py:11 in load_orders  [r1:i3]\n  1x file open orders.csv (read)  at pipeline.py:11 in load_orders  [r1:i4]\n  1x file open customers.csv (read)  at pipeline.py:15 in load_customers  [r1:i5]\n  1x file open report.csv (write)  at pipeline.py:37 in write_report  [r1:i6]\nnext: ormaos io r1:i1 | ormaos io r1:i2 | ormaos io r1:c3 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  }
+]

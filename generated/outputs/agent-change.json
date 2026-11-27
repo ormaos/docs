@@ -1,0 +1,68 @@
+[
+  {
+    "cmd": "python run.py",
+    "exit": 0,
+    "stdout": "12 invoices, 3 refunds written\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run -- python run.py",
+    "exit": 0,
+    "stdout": "12 invoices, 3 refunds written\n",
+    "stderr": "ormaos: r1 exit 0 in …: 1 Python process, 75 calls, 0 exceptions, 6 io\normaos: not collected: io: writes to the 2 files opened at run.py:18: opened for writing, and no `write` call by Python code was seen on a file of that name: if it was written, that was inside C code (`print(..., file=f)`, `csv.writer`)\normaos: saved in .ormaos/r1, next: ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "1 recording in .ormaos, newest first\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 75 calls, 0 exceptions (0 swallowed), 6 io  python run.py\nnext: ormaos show r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 75 calls, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python run.py\ncode: git commit 5b23406de1, no uncommitted changes\nio: 6 events (file 6)\nnot collected: io: writes to the 2 files opened at run.py:18: opened for writing, and no `write` call by Python code was seen on a file of that name: if it was written, that was inside C code (`print(..., file=f)`, `csv.writer`)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1 | ormaos io r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 0 exceptions (0 swallowed, 0 uncaught)\nnext: ormaos tree r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 <module>() -> NoneType  run.py:1  …  io 6  calls below: 2\n  r1:c2 <module>() -> NoneType  billing.py:1  …\n  r1:c3 main() -> NoneType  run.py:24  …  io 6  calls below: 19\n    r1:c4 load(name: str[11]) -> list[12 dict]  run.py:12  …  io 2\n    r1:c5 load(name: str[12]) -> list[3 dict]  run.py:12  …  io 2\n    r1:c6 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c7 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 2\n    r1:c10 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c11 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 1\n    r1:c13 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c14 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 2\n    r1:c17 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c18 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 1\n    r1:c20 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c21 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 4\n    r1:c26 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c27 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 1\n    r1:c29 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c30 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 4\n    r1:c35 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c36 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 4\n    r1:c41 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c42 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 4\n    r1:c47 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c48 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 4\n    r1:c53 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c54 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 3\n    r1:c58 invoice_total(order: dict[3]) -> int  billing.py:8  …  calls below: 1\n      r1:c59 invoice_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  billing.py:9  …  calls below: 3\n    r1:c63 refund_amount(order: dict[3], returned_skus: set[1 str]) -> int  billing.py:12  …  calls below: 1\n... 4 of the 19 calls directly below r1:c3 are not shown (2 refund_amount, 2 write_rows): --offset 15\n... 1 of the 1 calls directly below r1:c63 are not shown (1 refund_amount.<locals>.<genexpr>): --offset 0\nnext: ormaos tree r1:c3 --offset 15 | ormaos tree r1:c63 --offset 0 | ormaos tree r1:c7 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 6 io events (file 6)\n  1x file open orders.json (read)  at run.py:13 in load  [r1:i1]\n  1x file read orders.json  at run.py:14 in load  [r1:i2]\n  1x file open returns.json (read)  at run.py:13 in load  [r1:i3]\n  1x file read returns.json  at run.py:14 in load  [r1:i4]\n  1x file open invoices.csv (write)  at run.py:18 in write_rows  [r1:i5]\n  1x file open refunds.csv (write)  at run.py:18 in write_rows  [r1:i6]\nnext: ormaos io r1:i1 | ormaos io r1:i2 | ormaos io r1:c4 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "git diff --stat",
+    "exit": 0,
+    "stdout": " billing.py | 25 +++++++++++++++++++++----\n 1 file changed, 21 insertions(+), 4 deletions(-)\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run -- python run.py",
+    "exit": 0,
+    "stdout": "12 invoices, 3 refunds written\n",
+    "stderr": "ormaos: r2 exit 0 in …: 1 Python process, 113 calls, 0 exceptions, 82 io\normaos: not collected: io: writes to the 2 files opened at run.py:18: opened for writing, and no `write` call by Python code was seen on a file of that name: if it was written, that was inside C code (`print(..., file=f)`, `csv.writer`)\normaos: saved in .ormaos/r2, next: ormaos tree r2:c1\n"
+  },
+  {
+    "cmd": "ormaos diff r1 r2",
+    "exit": 0,
+    "stdout": "r1 -> r2, matched by place in the code and order, not by address\n  r1: exit 0, 75 calls, 0 exceptions, 6 io events\n  r2: exit 0, 113 calls, 0 exceptions, 82 io events\ncode: the two code versions differ: the same git commit 5b23406de1, and the uncommitted changes are not the same (none in r1, 1 file changed in r2)\ncalls: 1 of 11 places differ\n  discount_percent at billing.py:10: none in r1, 38 in r2  [r2:c9]\nexceptions: the same in both (0 groups)\nio: 2 of 8 groups differ\n  file open tiers.json (read)  at billing.py:11 in discount_percent: none in r1, 38 in r2  [r2:i5]\n  file read tiers.json  at billing.py:12 in discount_percent: none in r1, 38 in r2  [r2:i6]\nlogs: the same in both (0 groups)\ndata: the same in both (0 places)\nnot compared: values, shapes of arguments and results, durations, cpu and memory, the lines of `path`, which process or thread an event was in\nnext: ormaos tree r2:c9 | ormaos io r2:i5 | ormaos io r2:i6 | ormaos show r1 | ormaos show r2\n",
+    "stderr": ""
+  }
+]

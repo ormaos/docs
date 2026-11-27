@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/log_record.json",
+  "title": "ormaos log_record document",
+  "description": "The JSON document of kind `log_record` that ormaos 0.0.1 prints with --json (logs). Inferred from 1 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "arguments": {
+      "type": "integer"
+    },
+    "at": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "fn": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "fn",
+        "line"
+      ]
+    },
+    "call": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "fn": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "address",
+        "file",
+        "fn",
+        "line"
+      ]
+    },
+    "count": {
+      "type": "integer"
+    },
+    "dropped": {
+      "type": "boolean"
+    },
+    "inside": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "fn": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "address",
+          "file",
+          "fn",
+          "line"
+        ]
+      }
+    },
+    "kind": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "level_number": {
+      "type": "integer"
+    },
+    "logger": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "process": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recording": {
+      "type": "string"
+    },
+    "t_s": {
+      "type": "number"
+    },
+    "template": {
+      "type": "string"
+    },
+    "thread": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "arguments",
+    "at",
+    "call",
+    "count",
+    "dropped",
+    "inside",
+    "kind",
+    "level",
+    "level_number",
+    "logger",
+    "next",
+    "next_commands",
+    "process",
+    "program_data",
+    "recording",
+    "t_s",
+    "template",
+    "thread",
+    "version"
+  ]
+}

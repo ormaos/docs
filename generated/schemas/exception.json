@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/exception.json",
+  "title": "ormaos exception document",
+  "description": "The JSON document of kind `exception` that ormaos 0.0.1 prints with --json (exceptions). Inferred from 2 real documents: a field is required when every one had it.",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "fn": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "address",
+                "file",
+                "fn",
+                "line"
+              ]
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "type": "number"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "count": {
+            "type": "integer"
+          },
+          "dropped": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "file": {
+            "type": "string"
+          },
+          "first": {
+            "type": "string"
+          },
+          "fn": {
+            "type": "string"
+          },
+          "items": {
+            "type": "object",
+            "properties": {
+              "str": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "str"
+            ]
+          },
+          "len": {
+            "type": "integer"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "quoting": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "type": {
+            "type": "string"
+          },
+          "user_code": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "type": "string"
+      }
+    ]
+  }
+}

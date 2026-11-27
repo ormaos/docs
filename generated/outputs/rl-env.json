@@ -1,0 +1,50 @@
+[
+  {
+    "cmd": "python run.py",
+    "exit": 0,
+    "stdout": "20 episodes, mean return -10.55\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run -- python run.py",
+    "exit": 0,
+    "stdout": "20 episodes, mean return -10.55\n",
+    "stderr": "ormaos: r1 exit 0 in …: 1 Python process, 1969 calls, 0 exceptions\normaos: saved in .ormaos/r1, next: ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "1 recording in .ormaos, newest first\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 1969 calls, 0 exceptions (0 swallowed)  python run.py\nnext: ormaos show r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 1969 calls, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python run.py\ncode: git commit not read (the working directory is not inside a git repository)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 0 exceptions (0 swallowed, 0 uncaught)\nnext: ormaos tree r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 <module>() -> NoneType  run.py:1  …  calls below: 2\n  r1:c2 <module>() -> NoneType  env.py:1  …  calls below: 1\n    r1:c3 GridEnv() -> NoneType  env.py:7  …\n  r1:c4 main() -> NoneType  run.py:40  …  calls below: 21\n    r1:c5 GridEnv.__init__(self: env.GridEnv, size: int, start: tuple[2 int], goal: tuple[2 int], limit: int) -> NoneType  env.py:11  …\n    r1:c6 run_episode(env: env.GridEnv, rng: random.Random, returns: list[0]) -> NoneType  run.py:28  …  calls below: 36\n      r1:c7 GridEnv.reset(self: env.GridEnv) -> tuple[2 int]  env.py:20  …\n      r1:c8 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c9 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c14 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c15 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c19 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[5]  run.py:10  …\n      r1:c20 GridEnv.step(self: env.GridEnv, action: str[5]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c24 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[2]  run.py:10  …\n      r1:c25 GridEnv.step(self: env.GridEnv, action: str[2]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c29 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c30 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c34 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[2]  run.py:10  …\n      r1:c35 GridEnv.step(self: env.GridEnv, action: str[2]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c40 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c41 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c45 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c46 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c50 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c51 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c56 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c57 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c61 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n      r1:c62 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n      r1:c66 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n... 19 of the 21 calls directly below r1:c4 are not shown (19 run_episode): --offset 2\n... 12 of the 36 calls directly below r1:c6 are not shown (6 GridEnv.step, 5 choose, 1 ended_at_goal): --offset 24\nnext: ormaos tree r1:c4 --offset 2 | ormaos tree r1:c6 --offset 24 | ormaos tree r1:c9 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 0 io events\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  }
+]

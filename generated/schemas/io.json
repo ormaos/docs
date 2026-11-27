@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/io.json",
+  "title": "ormaos io document",
+  "description": "The JSON document of kind `io` that ormaos 0.0.1 prints with --json (io). Inferred from 9 real documents: a field is required when every one had it.",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string"
+                      },
+                      "fn": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "file",
+                      "fn",
+                      "line"
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "type": "integer"
+      },
+      {
+        "type": "null"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "file": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "fn": {
+            "type": "string"
+          },
+          "http": {
+            "type": "integer"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "quoting": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sqlite": {
+            "type": "integer"
+          }
+        }
+      },
+      {
+        "type": "string"
+      }
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/show.json",
+  "title": "ormaos show document",
+  "description": "The JSON document of kind `show` that ormaos 0.0.1 prints with --json (run --json-out, show). Inferred from 11 real documents: a field is required when every one had it.",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "count": {
+                              "type": "integer"
+                            },
+                            "file": {
+                              "type": "string"
+                            },
+                            "fn": {
+                              "type": "string"
+                            },
+                            "line": {
+                              "type": "integer"
+                            },
+                            "user_code": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "count",
+                            "file",
+                            "fn",
+                            "line",
+                            "user_code"
+                          ]
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string"
+                      },
+                      "fn": {
+                        "type": "string"
+                      },
+                      "line": {
+                        "type": "integer"
+                      },
+                      "user_code": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "file",
+                      "fn",
+                      "line"
+                    ]
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "integer"
+      },
+      {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "reason": {
+                                          "type": "string"
+                                        },
+                                        "what": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "reason",
+                                        "what"
+                                      ]
+                                    },
+                                    {
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "boolean"
+                              },
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "argc": {
+                                    "type": "integer"
+                                  },
+                                  "clock": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "t": {
+                                    "type": "integer"
+                                  },
+                                  "target": {
+                                    "type": "string"
+                                  },
+                                  "unix": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "changed_files": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "changes": {
+                  "type": "null"
+                },
+                "commit": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "core": {
+                  "type": "object",
+                  "properties": {
+                    "anchor": {
+                      "type": "object",
+                      "properties": {
+                        "clock": {
+                          "type": "string"
+                        },
+                        "t": {
+                          "type": "integer"
+                        },
+                        "unix": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "clock",
+                        "t",
+                        "unix"
+                      ]
+                    },
+                    "command": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "cwd": {
+                      "type": "string"
+                    },
+                    "env_names": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "git": {
+                      "type": "object",
+                      "properties": {
+                        "changed_files": {
+                          "type": "null"
+                        },
+                        "changes": {
+                          "type": "null"
+                        },
+                        "commit": {
+                          "type": "null"
+                        },
+                        "dirty": {
+                          "type": "null"
+                        },
+                        "not_read": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "changed_files",
+                        "changes",
+                        "commit",
+                        "dirty",
+                        "not_read"
+                      ]
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "only": {
+                      "type": "null"
+                    },
+                    "ormaos": {
+                      "type": "string"
+                    },
+                    "pid": {
+                      "type": "integer"
+                    },
+                    "platform": {
+                      "type": "string"
+                    },
+                    "values": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "anchor",
+                    "command",
+                    "cwd",
+                    "env_names",
+                    "git",
+                    "mode",
+                    "only",
+                    "ormaos",
+                    "pid",
+                    "platform",
+                    "values"
+                  ]
+                },
+                "dirty": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "format": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "not_read": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "recorded": {
+                  "type": "boolean"
+                }
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "type": "string"
+      }
+    ]
+  }
+}

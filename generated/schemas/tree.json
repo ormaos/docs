@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/tree.json",
+  "title": "ormaos tree document",
+  "description": "The JSON document of kind `tree` that ormaos 0.0.1 prints with --json (tree). Inferred from 10 real documents: a field is required when every one had it.",
+  "type": "object",
+  "additionalProperties": {
+    "anyOf": [
+      {
+        "type": "array",
+        "items": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "address": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "address",
+                        "count",
+                        "status",
+                        "type"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "dtype": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "nulls": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "dtype",
+                                  "name",
+                                  "nulls"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "dtype": {
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "nulls": {
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "required": [
+                                        "dtype",
+                                        "name",
+                                        "nulls"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "number"
+                                }
+                              },
+                              {
+                                "type": "string"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "type": "integer"
+      },
+      {
+        "type": "null"
+      },
+      {
+        "type": "object",
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "check_order": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "file_glob": {
+            "type": "null"
+          },
+          "function": {
+            "type": "string"
+          },
+          "quoting": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "type": "string"
+      }
+    ]
+  }
+}

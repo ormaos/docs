@@ -1,0 +1,50 @@
+[
+  {
+    "cmd": "python app.py",
+    "exit": 0,
+    "stdout": "8 tickets summarized, summaries.json written\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run -- python app.py",
+    "exit": 0,
+    "stdout": "8 tickets summarized, summaries.json written\n",
+    "stderr": "ormaos: r1 exit 0 in …: 1 Python process, 70 calls, 3 exceptions (3 swallowed), 112 io\normaos: swallowed 3x urllib.error.HTTPError at app.py:28, raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611 [r1:e1]\normaos: not collected: io: sockets, at model_server.py:51 (once): a socket was connected or bound there; sockets are not recorded, only HTTP made through http.client or httpx is\normaos: saved in .ormaos/r1, next: ormaos exceptions r1:e1 | ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "1 recording in .ormaos, newest first\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 70 calls, 3 exceptions (3 swallowed), 112 io  python app.py\nnext: ormaos show r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 70 calls, 3 exceptions (3 swallowed, 0 uncaught)\ncommand: python app.py\ncode: git commit not read (the working directory is not inside a git repository)\nswallowed 3x urllib.error.HTTPError at app.py:28 in summarize, raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611  [r1:e1]\nio: 112 events (file 101, http 11)\nio: 98x file write summaries.json from app.py:38  [r1:i15]\nio: 5x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 200 from app.py:20  [r1:i3]\nio: 3x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 503 from app.py:20  [r1:i5]\nio: 3x http POST http://127.0.0.1:…/v1/models/large-1/generate -> 200 from app.py:20  [r1:i6]\nnot collected: io: sockets, at model_server.py:51 (once): a socket was connected or bound there; sockets are not recorded, only HTTP made through http.client or httpx is\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c1 | ormaos io r1 | ormaos io r1:i15\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 3 exceptions (3 swallowed, 0 uncaught)\nr1:e1 swallowed urllib.error.HTTPError  raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611  handled at app.py:28 in summarize\nr1:e2 swallowed urllib.error.HTTPError  raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611  handled at app.py:28 in summarize\nr1:e3 swallowed urllib.error.HTTPError  raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611  handled at app.py:28 in summarize\nnext: ormaos exceptions r1:e1 | ormaos exceptions r1:e2 | ormaos tree r1:c19\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 <module>() -> NoneType  app.py:1  …  io 112  calls below: 2\n  r1:c2 <module>() -> NoneType  model_server.py:1  …  calls below: 1\n    r1:c3 Handler() -> NoneType  model_server.py:27  …\n  r1:c4 main() -> NoneType  app.py:41  …  io 112  calls below: 11\n    r1:c5 start() -> tuple[2]  model_server.py:49  …\n    r1:c6 load_tickets(path: pathlib.PosixPath) -> list[8 dict]  app.py:32  …  io 2\n    r1:c7 summarize(base: str[22], ticket: dict[2]) -> str[45]  app.py:24  …  io 1  calls below: 1\n      r1:c8 ask(base: str[22], model: str[7], prompt: str[167]) -> str[45]  app.py:14  …  io 1\n    r1:c13 summarize(base: str[22], ticket: dict[2]) -> str[49]  app.py:24  …  io 1  calls below: 1\n      r1:c14 ask(base: str[22], model: str[7], prompt: str[173]) -> str[49]  app.py:14  …  io 1\n    r1:c19 summarize(base: str[22], ticket: dict[2]) -> str[55]  app.py:24  …  io 2  [swallowed 1x urllib.error.HTTPError: r1:e1]  calls below: 2\n      r1:c20 ask(base: str[22], model: str[7], prompt: str[665]) -> raised  app.py:14  …  io 1\n      r1:c25 ask(base: str[22], model: str[7], prompt: str[665]) -> str[55]  app.py:14  …  io 1\n    r1:c30 summarize(base: str[22], ticket: dict[2]) -> str[40]  app.py:24  …  io 1  calls below: 1\n      r1:c31 ask(base: str[22], model: str[7], prompt: str[169]) -> str[40]  app.py:14  …  io 1\n    r1:c36 summarize(base: str[22], ticket: dict[2]) -> str[47]  app.py:24  …  io 2  [swallowed 1x urllib.error.HTTPError: r1:e2]  calls below: 2\n      r1:c37 ask(base: str[22], model: str[7], prompt: str[623]) -> raised  app.py:14  …  io 1\n      r1:c42 ask(base: str[22], model: str[7], prompt: str[623]) -> str[47]  app.py:14  …  io 1\n    r1:c47 summarize(base: str[22], ticket: dict[2]) -> str[50]  app.py:24  …  io 1  calls below: 1\n      r1:c48 ask(base: str[22], model: str[7], prompt: str[182]) -> str[50]  app.py:14  …  io 1\n    r1:c53 summarize(base: str[22], ticket: dict[2]) -> str[34]  app.py:24  …  io 1  calls below: 1\n      r1:c54 ask(base: str[22], model: str[7], prompt: str[171]) -> str[34]  app.py:14  …  io 1\n    r1:c59 summarize(base: str[22], ticket: dict[2]) -> str[45]  app.py:24  …  io 2  [swallowed 1x urllib.error.HTTPError: r1:e3]  calls below: 2\n      r1:c60 ask(base: str[22], model: str[7], prompt: str[624]) -> raised  app.py:14  …  io 1\n      r1:c65 ask(base: str[22], model: str[7], prompt: str[624]) -> str[45]  app.py:14  …  io 1\n    r1:c70 save(summaries: list[8 dict], path: pathlib.PosixPath) -> NoneType  app.py:36  …  io 99\nr1:c9 Handler.do_POST(self: model_server.Handler) -> NoneType  model_server.py:28  …  thread 2  calls below: 2\n  r1:c10 generate(model: str[7], prompt: str[167]) -> tuple[2]  model_server.py:17  …  thread 2\n  r1:c11 Handler.reply(self: model_server.Handler, code: int, answer: dict[2]) -> NoneType  model_server.py:37  …  thread 2  calls below: 1\n    r1:c12 Handler.log_message(self: model_server.Handler, args: tuple[4 str]) -> NoneType  model_server.py:45  …  thread 2\n... 10 of the 12 calls directly below r1 are not shown (10 Handler.do_POST): --offset 2\nnext: ormaos exceptions r1:e1 | ormaos exceptions r1:e2 | ormaos exceptions r1:e3 | ormaos tree r1 --offset 2 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 112 io events (file 101, http 11)\n  1x file open tickets.json (read)  at app.py:33 in load_tickets  [r1:i1]\n  1x file read tickets.json  at app.py:33 in load_tickets  [r1:i2]\n  5x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 200  at app.py:20 in ask  [r1:i3]\n  3x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 503  at app.py:20 in ask  [r1:i5]\n  3x http POST http://127.0.0.1:…/v1/models/large-1/generate -> 200  at app.py:20 in ask  [r1:i6]\n  1x file open summaries.json (write)  at app.py:37 in save  [r1:i14]\n  98x file write summaries.json  at app.py:38 in save  [r1:i15]\nnext: ormaos io r1:i1 | ormaos io r1:i2 | ormaos io r1:c6 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  }
+]

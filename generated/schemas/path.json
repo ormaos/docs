@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/path.json",
+  "title": "ormaos path document",
+  "description": "The JSON document of kind `path` that ormaos 0.0.1 prints with --json (path). Inferred from 1 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "call": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "fn": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "address",
+        "file",
+        "fn",
+        "line"
+      ]
+    },
+    "cut_by_limit_when_recording": {
+      "type": "boolean"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_shown_after": {
+      "type": "integer"
+    },
+    "not_shown_before": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recording": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "changed_after_recording": {
+          "type": "boolean"
+        },
+        "file": {
+          "type": "string"
+        },
+        "read": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "changed_after_recording",
+        "file",
+        "read"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "call": {
+            "type": "string"
+          },
+          "exception": {
+            "type": "string"
+          },
+          "fn": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "out": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "step"
+        ]
+      }
+    },
+    "total": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "call",
+    "cut_by_limit_when_recording",
+    "kind",
+    "limit",
+    "next",
+    "next_commands",
+    "not_shown_after",
+    "not_shown_before",
+    "offset",
+    "program_data",
+    "recording",
+    "source",
+    "steps",
+    "total",
+    "version"
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "usage": "usage: ormaos [-h] [--version] <verb> ...",
+  "description": "Records what happened inside a Python execution and shows it: what ran, how often, what was raised and caught, what I/O happened, what was not recorded. You, or your coding agent, decide whether that is what should have happened.",
+  "epilog": "start here:\n  ormaos guide\n  ormaos run -- python job.py",
+  "arguments": [
+    {
+      "kind": "option",
+      "flags": [
+        "-h",
+        "--help"
+      ],
+      "name": "help",
+      "value": null,
+      "nargs": 0,
+      "default": null,
+      "choices": null,
+      "repeatable": false,
+      "help": "show this help message and exit"
+    },
+    {
+      "kind": "option",
+      "flags": [
+        "--version"
+      ],
+      "name": "version",
+      "value": null,
+      "nargs": 0,
+      "default": null,
+      "choices": null,
+      "repeatable": false,
+      "help": "show program's version number and exit"
+    }
+  ],
+  "help_text": "usage: ormaos [-h] [--version] <verb> ...\n\nRecords what happened inside a Python execution and shows it: what ran, how often, what was raised and caught, what I/O happened, what was not recorded. You, or your coding agent, decide whether that is what should have happened.\n\npositional arguments:\n  <verb>\n    run         run a command and record the Python processes it starts\n    show        show the overview of a recording\n    tree        show the calls below an address\n    exceptions  show the exceptions of an address, swallowed first\n    path        show the lines a call ran, in order\n    io          show the I/O of an address: database, files, subprocesses,\n                HTTP\n    logs        show the logging records of an address, also the ones the\n                level dropped\n    diff        show what two recordings did differently\n    list        list the recordings, newest first\n    status      what ormaos can do here, and what is in .ormaos/ now\n    guide       how to use ormaos, for a coding agent (start here)\n\noptions:\n  -h, --help    show this help message and exit\n  --version     show program's version number and exit\n\nstart here:\n  ormaos guide\n  ormaos run -- python job.py\n",
+  "prog": "ormaos",
+  "version": "0.0.1",
+  "verbs": [
+    {
+      "usage": "usage: ormaos run [--path SCOPE] [--only CAPABILITIES] [--no-io] [--values] [--json-out FILE] -- <command> [args...]",
+      "description": "Runs the command unchanged, records the Python processes it starts into .ormaos/, prints a summary of at most 5 lines on stderr, and exits with the command's exit code.",
+      "epilog": "examples:\n  ormaos run -- python job.py\n  ormaos run --only calls,io -- pytest",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--only"
+          ],
+          "name": "only",
+          "value": "CAPABILITIES",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "record only these capabilities, separated by commas, out of: context, calls, exceptions, path, io, logs, dataframes, tensors (context is always recorded; path also needs --path; path, dataframes and tensors need calls)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--values"
+          ],
+          "name": "values",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "also record values: arguments and results of calls and messages of exceptions, cut at a size limit, with likely secrets written as ***. Never recorded without this option"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--path"
+          ],
+          "name": "path",
+          "value": "SCOPE",
+          "nargs": null,
+          "default": [],
+          "choices": null,
+          "repeatable": true,
+          "help": "also record line by line inside SCOPE: file.py, file.py:function or function (can be given more than once)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--no-io"
+          ],
+          "name": "no_io",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "do not record I/O (database, files, subprocesses, HTTP)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json-out"
+          ],
+          "name": "json_out",
+          "value": "FILE",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "also write the overview of the recording to FILE, as JSON"
+        }
+      ],
+      "help_text": "usage: ormaos run [--path SCOPE] [--only CAPABILITIES] [--no-io] [--values] [--json-out FILE] -- <command> [args...]\n\nRuns the command unchanged, records the Python processes it starts into .ormaos/, prints a summary of at most 5 lines on stderr, and exits with the command's exit code.\n\noptions:\n  -h, --help           show this help message and exit\n  --only CAPABILITIES  record only these capabilities, separated by commas,\n                       out of: context, calls, exceptions, path, io, logs,\n                       dataframes, tensors (context is always recorded; path\n                       also needs --path; path, dataframes and tensors need\n                       calls)\n  --values             also record values: arguments and results of calls and\n                       messages of exceptions, cut at a size limit, with\n                       likely secrets written as ***. Never recorded without\n                       this option\n  --path SCOPE         also record line by line inside SCOPE: file.py,\n                       file.py:function or function (can be given more than\n                       once)\n  --no-io              do not record I/O (database, files, subprocesses, HTTP)\n  --json-out FILE      also write the overview of the recording to FILE, as\n                       JSON\n\nexamples:\n  ormaos run -- python job.py\n  ormaos run --only calls,io -- pytest\n",
+      "name": "run",
+      "summary": "run a command and record the Python processes it starts",
+      "examples": [
+        "ormaos run -- python job.py",
+        "ormaos run --only calls,io -- pytest"
+      ]
+    },
+    {
+      "usage": "usage: ormaos show [-h] [--json] [--full] [address]",
+      "description": "Shows the overview of a recording from .ormaos/: what ran, the counts, the swallowed and the uncaught exceptions, the I/O that was repeated by line of code, and where to look next.",
+      "epilog": "examples:\n  ormaos show r3\n  ormaos show last --full",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), or a recording such as r3"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--full"
+          ],
+          "name": "full",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "also the header, the context of every process and every not_collected note with its reason, in full"
+        }
+      ],
+      "help_text": "usage: ormaos show [-h] [--json] [--full] [address]\n\nShows the overview of a recording from .ormaos/: what ran, the counts, the swallowed and the uncaught exceptions, the I/O that was repeated by line of code, and where to look next.\n\npositional arguments:\n  address     `last` (the default), or a recording such as r3\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n  --full      also the header, the context of every process and every\n              not_collected note with its reason, in full\n\nexamples:\n  ormaos show r3\n  ormaos show last --full\n",
+      "name": "show",
+      "summary": "show the overview of a recording",
+      "examples": [
+        "ormaos show r3",
+        "ormaos show last --full"
+      ]
+    },
+    {
+      "usage": "usage: ormaos tree [-h] [--json] [--limit N] [--offset N] [--depth N]\n                   [--file GLOB] [--function NAME]\n                   [address]",
+      "description": "Shows the call tree below a recording or a call: the shape of the arguments and of the result, where each call is, how long it took.",
+      "epilog": "examples:\n  ormaos tree r3:c42 --depth 1\n  ormaos tree r3 --function check_order",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), a recording such as r3, or an address inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io event), r3:l2 (a logging record)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 30,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N entries (default 30)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the first N entries"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--depth"
+          ],
+          "name": "depth",
+          "value": "N",
+          "nargs": null,
+          "default": 2,
+          "choices": null,
+          "repeatable": false,
+          "help": "how many levels below the address (default 2)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--file"
+          ],
+          "name": "file",
+          "value": "GLOB",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "only the calls of the files that match, as a flat list: 'inventory.py', 'app/*.py' (the path as shown, or the file name)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--function"
+          ],
+          "name": "function",
+          "value": "NAME",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "only the calls of this function, as a flat list: check_order, Order.total, or a glob such as 'check_*'"
+        }
+      ],
+      "help_text": "usage: ormaos tree [-h] [--json] [--limit N] [--offset N] [--depth N]\n                   [--file GLOB] [--function NAME]\n                   [address]\n\nShows the call tree below a recording or a call: the shape of the arguments and of the result, where each call is, how long it took.\n\npositional arguments:\n  address          `last` (the default), a recording such as r3, or an address\n                   inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7\n                   (an io event), r3:l2 (a logging record)\n\noptions:\n  -h, --help       show this help message and exit\n  --json           print JSON on stdout\n  --limit N        show at most N entries (default 30)\n  --offset N       skip the first N entries\n  --depth N        how many levels below the address (default 2)\n  --file GLOB      only the calls of the files that match, as a flat list:\n                   'inventory.py', 'app/*.py' (the path as shown, or the file\n                   name)\n  --function NAME  only the calls of this function, as a flat list:\n                   check_order, Order.total, or a glob such as 'check_*'\n\nexamples:\n  ormaos tree r3:c42 --depth 1\n  ormaos tree r3 --function check_order\n",
+      "name": "tree",
+      "summary": "show the calls below an address",
+      "examples": [
+        "ormaos tree r3:c42 --depth 1",
+        "ormaos tree r3 --function check_order"
+      ]
+    },
+    {
+      "usage": "usage: ormaos exceptions [-h] [--json] [--limit N] [--offset N] [address]",
+      "description": "For a recording or a call: its exceptions, swallowed first. For one exception: where it was raised, the calls it left, where it was handled.",
+      "epilog": "examples:\n  ormaos exceptions r3\n  ormaos exceptions r3:e5",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), a recording such as r3, or an address inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io event), r3:l2 (a logging record)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 20,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N entries (default 20)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the first N entries"
+        }
+      ],
+      "help_text": "usage: ormaos exceptions [-h] [--json] [--limit N] [--offset N] [address]\n\nFor a recording or a call: its exceptions, swallowed first. For one exception: where it was raised, the calls it left, where it was handled.\n\npositional arguments:\n  address     `last` (the default), a recording such as r3, or an address\n              inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io\n              event), r3:l2 (a logging record)\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n  --limit N   show at most N entries (default 20)\n  --offset N  skip the first N entries\n\nexamples:\n  ormaos exceptions r3\n  ormaos exceptions r3:e5\n",
+      "name": "exceptions",
+      "summary": "show the exceptions of an address, swallowed first",
+      "examples": [
+        "ormaos exceptions r3",
+        "ormaos exceptions r3:e5"
+      ]
+    },
+    {
+      "usage": "usage: ormaos path [-h] [--json] [--limit N] [--offset N] [address]",
+      "description": "Shows line by line what a call ran, with the calls it made and the exceptions it handled in between. Lines exist only for calls inside the scope given to `ormaos run --path`.",
+      "epilog": "example:\n  ormaos path r3:e5 --limit 12",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), a recording such as r3, or an address inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io event), r3:l2 (a logging record)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 40,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N entries (default 40)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the first N entries"
+        }
+      ],
+      "help_text": "usage: ormaos path [-h] [--json] [--limit N] [--offset N] [address]\n\nShows line by line what a call ran, with the calls it made and the exceptions it handled in between. Lines exist only for calls inside the scope given to `ormaos run --path`.\n\npositional arguments:\n  address     `last` (the default), a recording such as r3, or an address\n              inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io\n              event), r3:l2 (a logging record)\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n  --limit N   show at most N entries (default 40)\n  --offset N  skip the first N entries\n\nexample:\n  ormaos path r3:e5 --limit 12\n",
+      "name": "path",
+      "summary": "show the lines a call ran, in order",
+      "examples": [
+        "ormaos path r3:e5 --limit 12"
+      ]
+    },
+    {
+      "usage": "usage: ormaos io [-h] [--json] [--limit N] [--offset N]\n                 [--kind {sqlite,file,subprocess,http}]\n                 [address]",
+      "description": "For a recording or a call: what I/O it did, grouped by what was done and by the line of your code that caused it. For one io event: where it happened. Statements, paths and URLs are shown without values.",
+      "epilog": "example:\n  ormaos io r3:c42 --kind sqlite",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), a recording such as r3, or an address inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io event), r3:l2 (a logging record)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 20,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N entries (default 20)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the first N entries"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--kind"
+          ],
+          "name": "kind",
+          "value": "KIND",
+          "nargs": null,
+          "default": null,
+          "choices": [
+            "sqlite",
+            "file",
+            "subprocess",
+            "http"
+          ],
+          "repeatable": false,
+          "help": "show only this kind of I/O"
+        }
+      ],
+      "help_text": "usage: ormaos io [-h] [--json] [--limit N] [--offset N]\n                 [--kind {sqlite,file,subprocess,http}]\n                 [address]\n\nFor a recording or a call: what I/O it did, grouped by what was done and by the line of your code that caused it. For one io event: where it happened. Statements, paths and URLs are shown without values.\n\npositional arguments:\n  address               `last` (the default), a recording such as r3, or an\n                        address inside one: r3:c42 (a call), r3:e5 (an\n                        exception), r3:i7 (an io event), r3:l2 (a logging\n                        record)\n\noptions:\n  -h, --help            show this help message and exit\n  --json                print JSON on stdout\n  --limit N             show at most N entries (default 20)\n  --offset N            skip the first N entries\n  --kind {sqlite,file,subprocess,http}\n                        show only this kind of I/O\n\nexample:\n  ormaos io r3:c42 --kind sqlite\n",
+      "name": "io",
+      "summary": "show the I/O of an address: database, files, subprocesses, HTTP",
+      "examples": [
+        "ormaos io r3:c42 --kind sqlite"
+      ]
+    },
+    {
+      "usage": "usage: ormaos logs [-h] [--json] [--limit N] [--offset N] [--level NAME]\n                   [--dropped]\n                   [address]",
+      "description": "For a recording or a call: what was logged through `logging`, grouped by level, logger, message template and the line of your code that asked for it, with the records the level of the logger dropped. For one record: where it was asked for. Arguments are never shown.",
+      "epilog": "examples:\n  ormaos logs r3\n  ormaos logs r3:c42 --dropped",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "address",
+          "value": "address",
+          "nargs": "?",
+          "default": "last",
+          "choices": null,
+          "repeatable": false,
+          "help": "`last` (the default), a recording such as r3, or an address inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an io event), r3:l2 (a logging record)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 20,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N entries (default 20)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the first N entries"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--level"
+          ],
+          "name": "level",
+          "value": "NAME",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show only this level: DEBUG, INFO, WARNING, ERROR, CRITICAL"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--dropped"
+          ],
+          "name": "dropped",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "show only the records the level of the logger dropped"
+        }
+      ],
+      "help_text": "usage: ormaos logs [-h] [--json] [--limit N] [--offset N] [--level NAME]\n                   [--dropped]\n                   [address]\n\nFor a recording or a call: what was logged through `logging`, grouped by level, logger, message template and the line of your code that asked for it, with the records the level of the logger dropped. For one record: where it was asked for. Arguments are never shown.\n\npositional arguments:\n  address       `last` (the default), a recording such as r3, or an address\n                inside one: r3:c42 (a call), r3:e5 (an exception), r3:i7 (an\n                io event), r3:l2 (a logging record)\n\noptions:\n  -h, --help    show this help message and exit\n  --json        print JSON on stdout\n  --limit N     show at most N entries (default 20)\n  --offset N    skip the first N entries\n  --level NAME  show only this level: DEBUG, INFO, WARNING, ERROR, CRITICAL\n  --dropped     show only the records the level of the logger dropped\n\nexamples:\n  ormaos logs r3\n  ormaos logs r3:c42 --dropped\n",
+      "name": "logs",
+      "summary": "show the logging records of an address, also the ones the level dropped",
+      "examples": [
+        "ormaos logs r3",
+        "ormaos logs r3:c42 --dropped"
+      ]
+    },
+    {
+      "usage": "usage: ormaos diff [-h] [--json] [--limit N] a b",
+      "description": "Compares two recordings: the calls, the exceptions, the I/O and the logging records that one has and the other has not, or has more of, and the DataFrames and tensors at the calls. Events are matched by where they are in the code (file, function, line) and by order, never by address. It says when the two ran different versions of the code. Differences are described, not judged.",
+      "epilog": "example:\n  ormaos diff r3 r4",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "a",
+          "value": "a",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "a recording: r3, 3 or last"
+        },
+        {
+          "kind": "positional",
+          "flags": [],
+          "name": "b",
+          "value": "b",
+          "nargs": null,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "the other recording"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 20,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N differences of each kind (default 20)"
+        }
+      ],
+      "help_text": "usage: ormaos diff [-h] [--json] [--limit N] a b\n\nCompares two recordings: the calls, the exceptions, the I/O and the logging records that one has and the other has not, or has more of, and the DataFrames and tensors at the calls. Events are matched by where they are in the code (file, function, line) and by order, never by address. It says when the two ran different versions of the code. Differences are described, not judged.\n\npositional arguments:\n  a           a recording: r3, 3 or last\n  b           the other recording\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n  --limit N   show at most N differences of each kind (default 20)\n\nexample:\n  ormaos diff r3 r4\n",
+      "name": "diff",
+      "summary": "show what two recordings did differently",
+      "examples": [
+        "ormaos diff r3 r4"
+      ]
+    },
+    {
+      "usage": "usage: ormaos list [-h] [--json] [--limit N] [--offset N]",
+      "description": "Lists the recordings in .ormaos/, newest first: when, its state (complete, incomplete, in progress), how it ended, how long, the counts, the command.",
+      "epilog": "example:\n  ormaos list --limit 5",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--limit"
+          ],
+          "name": "limit",
+          "value": "N",
+          "nargs": null,
+          "default": 10,
+          "choices": null,
+          "repeatable": false,
+          "help": "show at most N recordings (default 10)"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--offset"
+          ],
+          "name": "offset",
+          "value": "N",
+          "nargs": null,
+          "default": 0,
+          "choices": null,
+          "repeatable": false,
+          "help": "skip the N newest recordings"
+        }
+      ],
+      "help_text": "usage: ormaos list [-h] [--json] [--limit N] [--offset N]\n\nLists the recordings in .ormaos/, newest first: when, its state (complete, incomplete, in progress), how it ended, how long, the counts, the command.\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n  --limit N   show at most N recordings (default 10)\n  --offset N  skip the N newest recordings\n\nexample:\n  ormaos list --limit 5\n",
+      "name": "list",
+      "summary": "list the recordings, newest first",
+      "examples": [
+        "ormaos list --limit 5"
+      ]
+    },
+    {
+      "usage": "usage: ormaos status [-h] [--json]",
+      "description": "Shows the version, whether this Python can record, whether a recording is running now, the limits of a recording, the space .ormaos/ uses, how many recordings there are, the last one, and the ones in progress or left incomplete.",
+      "epilog": "example:\n  ormaos status --json",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        }
+      ],
+      "help_text": "usage: ormaos status [-h] [--json]\n\nShows the version, whether this Python can record, whether a recording is running now, the limits of a recording, the space .ormaos/ uses, how many recordings there are, the last one, and the ones in progress or left incomplete.\n\noptions:\n  -h, --help  show this help message and exit\n  --json      print JSON on stdout\n\nexample:\n  ormaos status --json\n",
+      "name": "status",
+      "summary": "what ormaos can do here, and what is in .ormaos/ now",
+      "examples": [
+        "ormaos status --json"
+      ]
+    },
+    {
+      "usage": "usage: ormaos guide [-h] [--json] [--agents-md] [--write [FILE]]",
+      "description": "Prints the guide for a coding agent, in one call: what Ormaos answers, how to compare two executions, the questions each kind of program asks, what this Python can record.",
+      "epilog": "examples:\n  ormaos guide\n  ormaos guide --agents-md --write",
+      "arguments": [
+        {
+          "kind": "option",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "name": "help",
+          "value": null,
+          "nargs": 0,
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "show this help message and exit"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--json"
+          ],
+          "name": "json",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print JSON on stdout"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--agents-md"
+          ],
+          "name": "agents_md",
+          "value": null,
+          "nargs": 0,
+          "default": false,
+          "choices": null,
+          "repeatable": false,
+          "help": "print one line to add to the AGENTS.md of a project, and nothing else"
+        },
+        {
+          "kind": "option",
+          "flags": [
+            "--write"
+          ],
+          "name": "write",
+          "value": "FILE",
+          "nargs": "?",
+          "default": null,
+          "choices": null,
+          "repeatable": false,
+          "help": "with --agents-md: show the change, then add the line to FILE (default AGENTS.md). Without this flag no file is touched."
+        }
+      ],
+      "help_text": "usage: ormaos guide [-h] [--json] [--agents-md] [--write [FILE]]\n\nPrints the guide for a coding agent, in one call: what Ormaos answers, how to compare two executions, the questions each kind of program asks, what this Python can record.\n\noptions:\n  -h, --help      show this help message and exit\n  --json          print JSON on stdout\n  --agents-md     print one line to add to the AGENTS.md of a project, and\n                  nothing else\n  --write [FILE]  with --agents-md: show the change, then add the line to FILE\n                  (default AGENTS.md). Without this flag no file is touched.\n\nexamples:\n  ormaos guide\n  ormaos guide --agents-md --write\n",
+      "name": "guide",
+      "summary": "how to use ormaos, for a coding agent (start here)",
+      "examples": [
+        "ormaos guide",
+        "ormaos guide --agents-md --write"
+      ]
+    }
+  ]
+}

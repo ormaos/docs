@@ -1,0 +1,50 @@
+[
+  {
+    "cmd": "python main.py",
+    "exit": 0,
+    "stdout": "GET /customers/3/orders -> 200, 12 orders\n",
+    "stderr": "/tmp/ormaos-docs-generate/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n"
+  },
+  {
+    "cmd": "ormaos run -- python main.py",
+    "exit": 0,
+    "stdout": "GET /customers/3/orders -> 200, 12 orders\n",
+    "stderr": "/tmp/ormaos-docs-generate/venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\normaos: r1 exit 0 in …: 1 Python process, 72 calls, 1 exception (1 swallowed), 111 io\normaos: swallowed 1x KeyError at app.py:30, raised at app.py:29 [r1:e1]\normaos: not collected: io: directory and file-system operations, at store.py:27 (once): a directory was listed, or a file or directory was made, renamed, changed or removed there; these are not recorded (+2 more)\normaos: saved in .ormaos/r1, next: ormaos exceptions r1:e1 | ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "1 recording in .ormaos, newest first\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 72 calls, 1 exception (1 swallowed), 111 io  python main.py\nnext: ormaos show r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 72 calls, 1 exception (1 swallowed, 0 uncaught)\ncommand: python main.py\ncode: git commit not read (the working directory is not inside a git repository)\nswallowed 1x KeyError at app.py:30 in discount_for, raised at app.py:29  [r1:e1]\nio: 111 events (sqlite 110, http 1)\nio: 38x sqlite \"INSERT INTO order_items VALUES (?, ?, ?)\" from store.py:41  [r1:i10]\nio: 24x sqlite \"SELECT cents FROM products WHERE id = ?\" from app.py:41  [r1:i53]\nio: 19x sqlite \"INSERT INTO orders VALUES (?, ?, ?)\" from store.py:36  [r1:i9]\nio: 12x sqlite \"SELECT product_id, quantity FROM order_items WHERE order_id = ?\" from app.py:35  [r1:i52]\nio: 4x sqlite \"INSERT INTO products VALUES (?, ?, ?)\" from store.py:31  [r1:i8]\n... 1 more lines of code repeated io: ormaos io r1\nlogs: 1 logging record (INFO 1), 1 dropped by the level\nnot collected: io: directory and file-system operations, at store.py:27 (once): a directory was listed, or a file or directory was made, renamed, changed or removed there; these are not recorded\nnot collected: io with no line of user code (3 events: 3 file): no frame of user code was waiting for them, so they are not recorded\nnot collected: logs with no line of user code: 1 logging records were asked for with no frame of user code waiting (library threads, the end of the interpreter): they are counted here and not recorded; the first loggers: asyncio\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c1 | ormaos io r1 | ormaos io r1:i10 | ormaos logs r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 1 exception (1 swallowed, 0 uncaught)\nr1:e1 swallowed KeyError  raised at app.py:29  handled at app.py:30 in discount_for  thread 2\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c12\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 <module>() -> NoneType  main.py:1  …  io 72  logs 1  calls below: 3\n  r1:c2 <module>() -> NoneType  store.py:1  …\n  r1:c3 <module>() -> NoneType  app.py:1  …  calls below: 1\n    r1:c4 __annotate__(format: int) -> dict[2]  app.py:54  …\n  r1:c5 main(customer_id: int) -> NoneType  main.py:11  …  io 72  logs 1  calls below: 1\n    r1:c6 create() -> NoneType  store.py:25  …  io 71  calls below: 1\n      r1:c7 connect() -> sqlite3.Connection  store.py:19  …  io 1\nr1:c8 database() -> NoneType  app.py:12  …  io 1  thread 2  calls below: 1\n  r1:c9 connect() -> sqlite3.Connection  store.py:19  …  io 1  thread 2\nr1:c10 list_orders(customer_id: int, names: bool, db: sqlite3.Connection) -> dict[2]  app.py:53  …  io 38  thread 2  calls below: 14\n  r1:c11 find_customer(db: sqlite3.Connection, customer_id: int) -> sqlite3.Row  app.py:20  …  io 1  thread 2\n  r1:c12 discount_for(tier: str[5]) -> int  app.py:27  …  thread 2  [swallowed 1x KeyError: r1:e1]\n  r1:c13 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n    r1:c14 items_of(db: sqlite3.Connection, order_id: int) -> list[3 sqlite3.Row]  app.py:34  …  io 1  thread 2\n    r1:c15 order_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  app.py:50  …  io 3  thread 2  calls below: 3\n      r1:c16 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n      r1:c17 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n      r1:c18 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n  r1:c19 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 2  thread 2  calls below: 2\n    r1:c20 items_of(db: sqlite3.Connection, order_id: int) -> list[1 sqlite3.Row]  app.py:34  …  io 1  thread 2\n    r1:c21 order_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  app.py:50  …  io 1  thread 2  calls below: 1\n      r1:c22 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n  r1:c23 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 3  thread 2  calls below: 2\n    r1:c24 items_of(db: sqlite3.Connection, order_id: int) -> list[2 sqlite3.Row]  app.py:34  …  io 1  thread 2\n    r1:c25 order_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  app.py:50  …  io 2  thread 2  calls below: 2\n      r1:c26 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n      r1:c27 price_of(db: sqlite3.Connection, product_id: int) -> int  app.py:40  …  io 1  thread 2\n  r1:c28 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n    r1:c29 items_of(db: sqlite3.Connection, order_id: int) -> list[3 sqlite3.Row]  app.py:34  …  io 1  thread 2\n    r1:c30 order_total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  app.py:50  …  io 3  thread 2  calls below: 3\n... 8 of the 14 calls directly below r1:c10 are not shown (8 order_total): --offset 6\n... 3 of the 3 calls directly below r1:c30 are not shown (3 price_of): --offset 0\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c10 --offset 6 | ormaos tree r1:c30 --offset 0 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 111 io events (sqlite 110, http 1)\n  1x sqlite connect orders.db  at store.py:20 in connect  [r1:i1]\n  1x sqlite \"CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, tier TEXT);\"  at store.py:29 in create  [r1:i2]\n  1x sqlite \"CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, cents INTEG...\"  at store.py:29 in create  [r1:i3]\n  1x sqlite \"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, pla...\"  at store.py:29 in create  [r1:i4]\n  1x sqlite \"CREATE TABLE order_items (order_id INTEGER, product_id INTEGER, quant...\"  at store.py:29 in create  [r1:i5]\n  1x sqlite BEGIN  at store.py:30 in create  [r1:i6]\n  3x sqlite \"INSERT INTO customers VALUES (?, ?, ?)\"  at store.py:30 in create  [r1:i7]\n  4x sqlite \"INSERT INTO products VALUES (?, ?, ?)\"  at store.py:31 in create  [r1:i8]\n  19x sqlite \"INSERT INTO orders VALUES (?, ?, ?)\"  at store.py:36 in create  [r1:i9]\n  38x sqlite \"INSERT INTO order_items VALUES (?, ?, ?)\"  at store.py:41 in create  [r1:i10]\n  1x sqlite COMMIT  at store.py:45 in create  [r1:i47]\n  1x http GET http://testserver/customers/3/orders -> 200  at main.py:14 in main  [r1:i48]\n  1x sqlite connect orders.db  at store.py:20 in connect  [r1:i49]\n  1x sqlite \"SELECT id, name, tier FROM customers WHERE id = ?\"  at app.py:21 in find_customer  [r1:i50]\n  1x sqlite \"SELECT id, placed FROM orders WHERE customer_id = ? ORDER BY placed\"  at app.py:57 in list_orders  [r1:i51]\n  12x sqlite \"SELECT product_id, quantity FROM order_items WHERE order_id = ?\"  at app.py:35 in items_of  [r1:i52]\n  24x sqlite \"SELECT cents FROM products WHERE id = ?\"  at app.py:41 in price_of  [r1:i53]\nnext: ormaos io r1:i1 | ormaos io r1:i2 | ormaos io r1:c7 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 1 logging record (INFO 1), 1 dropped by the level\n  1x INFO httpx \"HTTP Request: %s %s \\\"%s %d %s\\\"\"  dropped by the level  at main.py:14 in main  [r1:l1]\nnext: ormaos logs r1:l1 | ormaos tree r1:c5 | ormaos exceptions r1\n",
+    "stderr": ""
+  }
+]

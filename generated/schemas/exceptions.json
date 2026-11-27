@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/exceptions.json",
+  "title": "ormaos exceptions document",
+  "description": "The JSON document of kind `exceptions` that ormaos 0.0.1 prints with --json (exceptions). Inferred from 8 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "handled_at": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "fn": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "user_code": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "file",
+                  "fn",
+                  "line",
+                  "user_code"
+                ]
+              }
+            ]
+          },
+          "handled_in": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "process": {
+            "type": "integer"
+          },
+          "raised_at": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "user_code": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "file",
+              "fn",
+              "line",
+              "user_code"
+            ]
+          },
+          "raised_in": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "thread": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "handled_at",
+          "handled_in",
+          "process",
+          "raised_at",
+          "raised_in",
+          "status",
+          "thread",
+          "type"
+        ]
+      }
+    },
+    "kind": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_shown": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recording": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "null"
+    },
+    "swallowed": {
+      "type": "integer"
+    },
+    "taken_by_interpreter": {
+      "type": "object",
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "addresses": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "count": {
+                "type": "integer"
+              },
+              "ended": {
+                "type": "string"
+              },
+              "how": {
+                "type": "string"
+              },
+              "raised_at": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "fn": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "user_code": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "file",
+                  "fn",
+                  "line",
+                  "user_code"
+                ]
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "addresses",
+              "count",
+              "ended",
+              "how",
+              "raised_at",
+              "type"
+            ]
+          }
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "counts",
+        "groups",
+        "total"
+      ]
+    },
+    "total": {
+      "type": "integer"
+    },
+    "uncaught": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "exceptions",
+    "kind",
+    "limit",
+    "next",
+    "next_commands",
+    "not_shown",
+    "offset",
+    "program_data",
+    "recording",
+    "scope",
+    "swallowed",
+    "taken_by_interpreter",
+    "total",
+    "uncaught",
+    "version"
+  ]
+}

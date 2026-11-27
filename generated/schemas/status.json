@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/status.json",
+  "title": "ormaos status document",
+  "description": "The JSON document of kind `status` that ormaos 0.0.1 prints with --json (status). Inferred from 1 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "can_record": {
+      "type": "boolean"
+    },
+    "executable": {
+      "type": "string"
+    },
+    "incomplete": {
+      "type": "array"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "last": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer"
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "duration_s": {
+          "type": "number"
+        },
+        "exceptions": {
+          "type": "integer"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "io": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "processes": {
+          "type": "integer"
+        },
+        "recording": {
+          "type": "string"
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "signal": {
+          "type": "null"
+        },
+        "started": {
+          "type": "number"
+        },
+        "started_text": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "swallowed": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "calls",
+        "command",
+        "complete",
+        "duration_s",
+        "exceptions",
+        "exit_code",
+        "io",
+        "mode",
+        "processes",
+        "recording",
+        "running",
+        "signal",
+        "started",
+        "started_text",
+        "state",
+        "swallowed"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "kept": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "default": {
+                "type": "integer"
+              },
+              "limit": {
+                "type": "integer"
+              },
+              "set_with": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "default",
+              "limit",
+              "set_with"
+            ]
+          }
+        },
+        "per": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kept",
+        "per"
+      ]
+    },
+    "looked_at": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ormaos": {
+      "type": "string"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "python": {
+      "type": "string"
+    },
+    "recording_now": {
+      "type": "null"
+    },
+    "recordings": {
+      "type": "integer"
+    },
+    "root": {
+      "type": "string"
+    },
+    "running": {
+      "type": "array"
+    },
+    "space": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "integer"
+        },
+        "largest": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bytes": {
+                "type": "integer"
+              },
+              "recording": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "bytes",
+              "recording"
+            ]
+          }
+        },
+        "limit_bytes": {
+          "type": "null"
+        },
+        "limit_text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bytes",
+        "files",
+        "largest",
+        "limit_bytes",
+        "limit_text"
+      ]
+    },
+    "starts_in_child_processes": {
+      "type": "boolean"
+    },
+    "unreadable": {
+      "type": "array"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "can_record",
+    "executable",
+    "incomplete",
+    "kind",
+    "last",
+    "limits",
+    "looked_at",
+    "next",
+    "next_commands",
+    "ormaos",
+    "program_data",
+    "python",
+    "recording_now",
+    "recordings",
+    "root",
+    "running",
+    "space",
+    "starts_in_child_processes",
+    "unreadable",
+    "version"
+  ]
+}

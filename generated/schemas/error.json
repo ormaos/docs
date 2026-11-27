@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/error.json",
+  "title": "ormaos error document",
+  "description": "The JSON document of kind `error` that ormaos 0.0.1 prints with --json (show, tree). Inferred from 2 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array"
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array"
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "error",
+    "kind",
+    "next",
+    "next_commands",
+    "program_data",
+    "version"
+  ]
+}

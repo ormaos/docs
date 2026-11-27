@@ -1,0 +1,44 @@
+[
+  {
+    "cmd": "python run_notebook.py",
+    "exit": 0,
+    "stdout": "week total with tax: 47498.40\n",
+    "stderr": "[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.\n"
+  },
+  {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "4 recordings in .ormaos, newest first\nr4  2026-11-27 12:00:00  complete  record() block  …  1 process, 2 calls, 0 exceptions (0 swallowed)  /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\nr3  2026-11-27 12:00:00  complete  record() block  …  1 process, 1 call, 0 exceptions (0 swallowed)  /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\nr2  2026-11-27 12:00:00  complete  record() block  …  1 process, 1 call, 0 exceptions (0 swallowed)  /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\nr1  2026-11-27 12:00:00  complete  record() block  …  1 process, 1 call, 1 exception (0 swallowed), 1 io  /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\nnext: ormaos show r4 | ormaos show r3 | ormaos show r2 | ormaos diff r3 r4\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r4 record() block in …: 1 Python process, 2 calls, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\ncode: git commit not read (the working directory is not inside a git repository)\nnot collected: the block as it runs without ormaos: its environment is changed: `with ormaos.record():` sets ORMAOS_DIR, ORMAOS_PATH and ORMAOS_IO in os.environ while the block runs (the Python processes started inside find the recording through them); when the block ends, each is put back to the value the program had, or removed if it had none\nnot collected: which notebook cell a call is in: the kernel gives every cell a temporary file name (.../ipykernel_<pid>/<number>.py); calls and exceptions are recorded under that name, not under the cell's number, and the file is gone when the kernel stops\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r4:c1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1",
+    "exit": 0,
+    "stdout": "r1: 1 exception (0 swallowed, 0 uncaught, 1 StopIteration taken by the interpreter)\n1x StopIteration taken by the interpreter, at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/csv.py:177 in DictReader.__next__  [r1:e1]\nnext: (nothing)\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --depth 3",
+    "exit": 0,
+    "stdout": "r1:c1 load(path: str[9]) -> list[40 dict]  /tmp/ipykernel_…/1887773198.py:9  …  io 1  task 1\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1",
+    "exit": 0,
+    "stdout": "r1: 1 io event (file 1)\n  1x file open sales.csv (read)  at /tmp/ipykernel_…/1887773198.py:10 in load  [r1:i1]\nnext: ormaos io r1:i1 | ormaos io r1:c1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1",
+    "exit": 0,
+    "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
+    "stderr": ""
+  }
+]

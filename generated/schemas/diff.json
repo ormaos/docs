@@ -1,0 +1,849 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.ormaos.com/schemas/diff.json",
+  "title": "ormaos diff document",
+  "description": "The JSON document of kind `diff` that ormaos 0.0.1 prints with --json (diff). Inferred from 2 real documents: a field is required when every one had it.",
+  "type": "object",
+  "properties": {
+    "a": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_s": {
+          "type": "number"
+        },
+        "exceptions": {
+          "type": "integer"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "io": {
+          "type": "integer"
+        },
+        "logs": {
+          "type": "integer"
+        },
+        "path_scope": {
+          "type": "array"
+        },
+        "processes": {
+          "type": "integer"
+        },
+        "python": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recording": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "calls",
+        "capabilities",
+        "command",
+        "duration_s",
+        "exceptions",
+        "exit_code",
+        "io",
+        "logs",
+        "path_scope",
+        "processes",
+        "python",
+        "recording",
+        "signal"
+      ]
+    },
+    "b": {
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "integer"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_s": {
+          "type": "number"
+        },
+        "exceptions": {
+          "type": "integer"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "io": {
+          "type": "integer"
+        },
+        "logs": {
+          "type": "integer"
+        },
+        "path_scope": {
+          "type": "array"
+        },
+        "processes": {
+          "type": "integer"
+        },
+        "python": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recording": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "calls",
+        "capabilities",
+        "command",
+        "duration_s",
+        "exceptions",
+        "exit_code",
+        "io",
+        "logs",
+        "path_scope",
+        "processes",
+        "python",
+        "recording",
+        "signal"
+      ]
+    },
+    "calls": {
+      "type": "object",
+      "properties": {
+        "compared": {
+          "type": "boolean"
+        },
+        "differ": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "raised": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "count",
+                  "line",
+                  "raised"
+                ]
+              },
+              "b": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  },
+                  "raised": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "count",
+                  "first",
+                  "line",
+                  "raised"
+                ]
+              },
+              "file": {
+                "type": "string"
+              },
+              "first_other_end": {
+                "type": "object",
+                "properties": {
+                  "a": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "out": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "out"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "string"
+                      },
+                      "out": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "address",
+                      "out"
+                    ]
+                  },
+                  "nth": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "nth"
+                ]
+              },
+              "fn": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "file",
+              "fn"
+            ]
+          }
+        },
+        "not_shown": {
+          "type": "integer"
+        },
+        "places": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "compared",
+        "differ",
+        "differences",
+        "not_shown",
+        "places"
+      ]
+    },
+    "code": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "object",
+          "properties": {
+            "changed_files": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "changes": {
+              "type": "null"
+            },
+            "commit": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "dirty": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "not_read": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "changed_files",
+            "changes",
+            "commit",
+            "dirty",
+            "not_read"
+          ]
+        },
+        "b": {
+          "type": "object",
+          "properties": {
+            "changed_files": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "changes": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "commit": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "dirty": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "not_read": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "changed_files",
+            "changes",
+            "commit",
+            "dirty",
+            "not_read"
+          ]
+        },
+        "differs": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "differs",
+        "text"
+      ]
+    },
+    "context": {
+      "type": "array"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "compared": {
+          "type": "boolean"
+        },
+        "differ": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "array"
+        },
+        "not_shown": {
+          "type": "integer"
+        },
+        "places": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "compared",
+        "differ",
+        "differences",
+        "not_shown",
+        "places"
+      ]
+    },
+    "exceptions": {
+      "type": "object",
+      "properties": {
+        "compared": {
+          "type": "boolean"
+        },
+        "differ": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "handled_line": {
+                    "type": "integer"
+                  },
+                  "raised_line": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "count",
+                  "first",
+                  "handled_line",
+                  "raised_line"
+                ]
+              },
+              "b": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "handled_line": {
+                    "type": "null"
+                  },
+                  "raised_line": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "count",
+                  "handled_line",
+                  "raised_line"
+                ]
+              },
+              "handled_at": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "fn": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "fn"
+                ]
+              },
+              "raised_at": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "fn": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "fn"
+                ]
+              },
+              "status": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "handled_at",
+              "raised_at",
+              "status",
+              "type"
+            ]
+          }
+        },
+        "not_shown": {
+          "type": "integer"
+        },
+        "places": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "compared",
+        "differ",
+        "differences",
+        "not_shown",
+        "places"
+      ]
+    },
+    "io": {
+      "type": "object",
+      "properties": {
+        "compared": {
+          "type": "boolean"
+        },
+        "differ": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "count",
+                  "line"
+                ]
+              },
+              "b": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "count",
+                  "first",
+                  "line"
+                ]
+              },
+              "file": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "io_kind": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "mode": {
+                "type": "string"
+              },
+              "op": {
+                "type": "string"
+              },
+              "sql": {
+                "type": "string"
+              },
+              "table": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "file",
+              "fn",
+              "io_kind",
+              "label",
+              "op",
+              "target"
+            ]
+          }
+        },
+        "not_shown": {
+          "type": "integer"
+        },
+        "places": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "compared",
+        "differ",
+        "differences",
+        "not_shown",
+        "places"
+      ]
+    },
+    "kind": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "logs": {
+      "type": "object",
+      "properties": {
+        "compared": {
+          "type": "boolean"
+        },
+        "differ": {
+          "type": "integer"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "line": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "count",
+                  "first",
+                  "line"
+                ]
+              },
+              "arguments": {
+                "type": "integer"
+              },
+              "b": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer"
+                  },
+                  "line": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "count",
+                  "line"
+                ]
+              },
+              "dropped": {
+                "type": "boolean"
+              },
+              "file": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "level": {
+                "type": "string"
+              },
+              "level_number": {
+                "type": "integer"
+              },
+              "logger": {
+                "type": "string"
+              },
+              "template": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "arguments",
+              "b",
+              "dropped",
+              "file",
+              "fn",
+              "level",
+              "level_number",
+              "logger",
+              "template"
+            ]
+          }
+        },
+        "not_shown": {
+          "type": "integer"
+        },
+        "places": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "compared",
+        "differ",
+        "differences",
+        "not_shown",
+        "places"
+      ]
+    },
+    "matched_by": {
+      "type": "string"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_collected": {
+      "type": "object",
+      "properties": {
+        "in_both": {
+          "type": "integer"
+        },
+        "only_a": {
+          "type": "array"
+        },
+        "only_b": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "in_both",
+        "only_a",
+        "only_b"
+      ]
+    },
+    "not_compared": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "what"
+        ]
+      }
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "a",
+    "b",
+    "calls",
+    "code",
+    "context",
+    "data",
+    "exceptions",
+    "io",
+    "kind",
+    "limit",
+    "logs",
+    "matched_by",
+    "next",
+    "next_commands",
+    "not_collected",
+    "not_compared",
+    "program_data",
+    "version"
+  ]
+}
