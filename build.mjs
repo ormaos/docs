@@ -137,21 +137,20 @@ for (const page of pages.values()) {
 
 // A number followed by x, ×, %, ms or s, in prose, outside code and outside
 // {% measured %}.
-const UNIT_NUMBER = /(?<![\w.\-])(\d+(?:[.,]\d+)*)\s?(x|×|%|ms|s)(?![\w])/;
+const UNIT_NUMBER = /(?<![\w.\-])(\d+(?:[.,]\d+)*)\s?(x|×|%|ms|s)(?![\w])/g;
 function checkProse(page) {
   const visit = (node, inside) => {
     if (node.type === "tag" && (node.tag === "measured" || node.tag === "output")) return;
     if (node.type === "code" || node.type === "fence") return;
     if (node.type === "text") {
-      const m = (node.attributes.content || "").match(UNIT_NUMBER);
-      if (m) {
+      for (const m of (node.attributes.content || "").matchAll(UNIT_NUMBER)) {
         fail(page.file, lineOf(node) || lineOf(inside), `"${m[0]}" in prose: put the number in code or in {% measured source="..." %}`);
       }
     }
     for (const child of node.children || []) visit(child, node.lines && node.lines.length ? node : inside);
   };
   visit(page.ast, page.ast);
-  const m = String(page.front.description || "").match(UNIT_NUMBER);
+  const m = String(page.front.description || "").match(new RegExp(UNIT_NUMBER.source));
   if (m) fail(page.file, 1, `"${m[0]}" in the description: no measured number in a description`);
 }
 
@@ -208,7 +207,7 @@ function resolveLink(href) {
   if (route.endsWith(".md")) {
     route = route === "/index.md" ? "/" : `${route.slice(0, -3)}/`;
   }
-  if (route && !route.endsWith("/") && !/\.[a-z0-9]+$/i.test(route)) route += "/";
+  if (route && !route.endsWith("/") && !/\.[\w-]+$/.test(route)) route += "/";
   if (pages.has(route)) {
     const page = pages.get(route);
     if (hash && !page.ids.has(hash)) return `no heading #${hash} on ${route}`;
@@ -304,7 +303,7 @@ function outputBlock(example, cmd, attrs) {
   const exit = entry.exit !== 0 ? `<span class="t-exit">exit ${entry.exit}</span>` : "";
   return (
     `<figure class="term" data-example="${esc(example)}">` +
-    `<div class="term-bar"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
+    `<div class="term-bar" data-pagefind-ignore><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>` +
     `<span class="term-title">${esc(example)}</span>${exit}` +
     `<button class="copy" type="button" data-copy="${esc(cmd)}" hidden>Copy</button></div>` +
     `<pre class="term-body"><code><span class="t-prompt">$</span> <span class="t-cmd">${esc(cmd)}</span>\n${out.replace(/\n$/, "")}</code></pre>` +
@@ -438,7 +437,7 @@ function codeBlock(code, lang) {
     defaultColor: false,
   });
   return (
-    `<div class="code" data-lang="${esc(lang || "text")}"><div class="code-bar"><span>${esc(lang || "text")}</span>` +
+    `<div class="code" data-lang="${esc(lang || "text")}"><div class="code-bar" data-pagefind-ignore><span>${esc(lang || "text")}</span>` +
     `<button class="copy" type="button" hidden>Copy</button></div>${html}</div>`
   );
 }

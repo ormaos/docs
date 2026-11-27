@@ -14,7 +14,7 @@ export async function onRequest(context) {
   const { request, next, env } = context;
   const url = new URL(request.url);
   const accept = request.headers.get("Accept") || "";
-  const isPage = !/\.[a-z0-9]+$/i.test(url.pathname);
+  const isPage = !/\.[\w-]+$/.test(url.pathname);
   if ((request.method === "GET" || request.method === "HEAD") && isPage && wantsMarkdown(accept)) {
     const trimmed = url.pathname.replace(/\/+$/, "");
     const md = new URL(trimmed === "" ? "/index.md" : `${trimmed}.md`, url.origin);

@@ -425,6 +425,13 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity: 1; }
   .search input { padding-right: 12px; }
 }
 
+@media (max-width: 480px) {
+  .topbar-links { gap: 10px; }
+  .topbar-links .gh { display: none; }
+  .theme span { padding: 3px 8px; }
+  .brand-name { font-size: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sidebar { transition: none; }
 }

@@ -22,7 +22,7 @@ function wantsMarkdown(accept) {
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   let p = decodeURIComponent(url.pathname);
-  const isPage = !/\.[a-z0-9]+$/i.test(p);
+  const isPage = !/\.[\w-]+$/.test(p);
   if (isPage && wantsMarkdown(req.headers.accept)) {
     const trimmed = p.replace(/\/+$/, "");
     p = trimmed === "" ? "/index.md" : `${trimmed}.md`;
@@ -35,9 +35,9 @@ http.createServer((req, res) => {
   }
   const file = path.join(DIST, path.normalize(p));
   if (!file.startsWith(DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    res.writeHead(404, { "Content-Type": TYPES[".html"] });
+    res.writeHead(404, { "Content-Type": TYPES[".html"], "Cache-Control": "no-store" });
     return res.end(fs.readFileSync(path.join(DIST, "404.html")));
   }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", Vary: "Accept" });
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", Vary: "Accept", "Cache-Control": "no-cache" });
   fs.createReadStream(file).pipe(res);
 }).listen(PORT, () => console.log(`serving dist/ at http://localhost:${PORT}`));
