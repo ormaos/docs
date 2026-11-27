@@ -5,7 +5,7 @@ description: A Jupyter notebook of weekly sales with tax whose cells record thei
 
 A Jupyter notebook, `report.ipynb`, that reads the sales of the week from `sales.csv`, leaves out single sales above 1000 (the key-account team handles those), adds tax and sums the week. Four of its cells run their step inside `with ormaos.record():`, so each step of a session is recorded as it runs.
 
-- Source: [`ormaos-examples/use-cases/notebook`](https://github.com/ormaos/ormaos-examples/tree/6e27be59220856263a6a5905400d8630dafe73dd/use-cases/notebook)
+- Source: [`ormaos-examples/use-cases/notebook`](https://github.com/ormaos/ormaos-examples/tree/25260df5cde8378f98db6735c25a3af53de398cc/use-cases/notebook)
 - Guide: [Notebook](/python/guides/notebook/)
 
 ## Run it

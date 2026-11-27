@@ -3,7 +3,7 @@
   "python": "3.14.4",
   "platform": "linux",
   "ormaos-python": "968f69776c7c4f9ef5c04867ed7a0c229786bc19",
-  "ormaos-examples": "6e27be59220856263a6a5905400d8630dafe73dd",
+  "ormaos-examples": "25260df5cde8378f98db6735c25a3af53de398cc",
   "packages": [
     "annotated-doc==0.0.7",
     "annotated-types==0.8.0",

@@ -34,4 +34,4 @@ The README lists them; among them:
 - The oracle and the rule of each question were written by the makers of Ormaos, after reading the questions and before any agent ran.
 - One model, one prompt per arm, one tracer with its default settings.
 
-Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/6e27be59220856263a6a5905400d8630dafe73dd/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.
+Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/25260df5cde8378f98db6735c25a3af53de398cc/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.

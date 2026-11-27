@@ -5,7 +5,7 @@ description: A billing tool in a git repository and a change a coding agent made
 
 A small billing tool. Every day it reads the orders (`orders.json`) and the returned goods (`returns.json`) and writes `invoices.csv` (one row per order, with its total) and `refunds.csv` (one row per return, with the amount to give back). `tiers.json` has the loyalty tier of each customer. All amounts are in cents. `billing.py` has the prices; `run.py` reads and writes the files. `change.patch` is a change a coding agent made to it.
 
-- Source: [`ormaos-examples/use-cases/agent-change`](https://github.com/ormaos/ormaos-examples/tree/6e27be59220856263a6a5905400d8630dafe73dd/use-cases/agent-change)
+- Source: [`ormaos-examples/use-cases/agent-change`](https://github.com/ormaos/ormaos-examples/tree/25260df5cde8378f98db6735c25a3af53de398cc/use-cases/agent-change)
 - Guide: [Agent checking a change](/python/guides/agent-change/)
 
 ## Run it
