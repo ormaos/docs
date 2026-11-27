@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: generated/ is what the pinned commits produce
+        run: python3 scripts/generate.py --check
+
+      - name: Install
+        run: npm ci
+
+      - name: Every verb, flag and exit code has a reference entry
+        run: node scripts/check-reference.mjs
+
+      - name: Build
+        run: npm run build
