@@ -205,6 +205,9 @@ def order_sync(examples: Path, env: dict[str, str]) -> Session:
         "ormaos status",
     ]:
         s.read(cmd)
+    # Two answers kept as JSON, to show what --json prints.
+    s.run("ormaos exceptions r1:e1 --json")
+    s.run("ormaos list --json")
     s.run("./reset.sh", shell_only=True)
     s.run("ormaos run --path job.py:sync_orders -- python job.py")
     s.read("ormaos path r2")
@@ -252,7 +255,59 @@ USE_CASES: dict[str, dict[str, Any]] = {
 
 # More questions per use case, read after the first ones (the addresses come
 # from the answers of the first ones).
-MORE: dict[str, list[str]] = {}
+MORE: dict[str, list[str]] = {
+    "web-backend": [
+        "ormaos exceptions r1:e1",
+        "ormaos tree r1:c10 --depth 1",
+        "ormaos io r1:c10",
+        "ormaos io r1 --kind http",
+        "ormaos logs r1:l1",
+    ],
+    "data-pipeline": [
+        "ormaos tree r1:c5",
+        "ormaos tree r1 --function join_customers",
+        "ormaos io r1 --kind file",
+    ],
+    "notebook": [
+        "ormaos show r1",
+        "ormaos tree r2",
+        "ormaos tree r3",
+        "ormaos tree r4",
+        "ormaos exceptions r1:e1",
+    ],
+    "ml-training": [
+        "ormaos tree r1:c56",
+        "ormaos tree r1 --function standardize --limit 4",
+        "ormaos tree r1 --function train_step --limit 3",
+        "ormaos run --only context,exceptions,io -- python train.py",
+        "ormaos show r2",
+        "ormaos diff r1 r2",
+    ],
+    "rl-env": [
+        "ormaos tree r1 --function run_episode --limit 5",
+        "ormaos tree r1 --function GridEnv.step --limit 5",
+        "ormaos tree r1:c6 --depth 1 --limit 6",
+        "ormaos run --path env.py:step -- python run.py",
+        "ormaos path r2",
+        "ormaos path r2:c9 --limit 15",
+    ],
+    "ai-app": [
+        "ormaos exceptions r1:e1",
+        "ormaos io r1 --kind http",
+        "ormaos io r1:i5",
+        "ormaos tree r1:c19",
+        "ormaos run --values -- python app.py",
+        "ormaos show r2",
+        "ormaos tree r2:c19",
+        "ormaos exceptions r2:e1",
+    ],
+    "agent-change": [
+        "ormaos tree r2:c9",
+        "ormaos tree r2 --function discount_percent --limit 3",
+        "ormaos io r2:i5",
+        "ormaos show r2",
+    ],
+}
 
 
 def use_case(name: str, examples: Path, env: dict[str, str]) -> Session:
@@ -283,7 +338,10 @@ def use_case(name: str, examples: Path, env: dict[str, str]) -> Session:
         s.run(f"ormaos run -- {spec['run']}")
         s.read("ormaos diff r1 r2")
     for cmd in MORE.get(name, []):
-        s.read(cmd)
+        if cmd.startswith("ormaos run"):
+            s.run(cmd)
+        else:
+            s.read(cmd)
     return s
 
 

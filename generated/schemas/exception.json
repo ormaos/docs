@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.ormaos.com/schemas/exception.json",
   "title": "ormaos exception document",
-  "description": "The JSON document of kind `exception` that ormaos 0.0.1 prints with --json (exceptions). Inferred from 2 real documents: a field is required when every one had it.",
+  "description": "The JSON document of kind `exception` that ormaos 0.0.1 prints with --json (exceptions). Inferred from 7 real documents: a field is required when every one had it.",
   "type": "object",
   "additionalProperties": {
     "anyOf": [
@@ -38,6 +38,9 @@
             }
           ]
         }
+      },
+      {
+        "type": "null"
       },
       {
         "type": "number"

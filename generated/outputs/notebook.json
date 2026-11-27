@@ -40,5 +40,35 @@
     "exit": 0,
     "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos show r1",
+    "exit": 0,
+    "stdout": "r1 record() block in …: 1 Python process, 1 call, 1 exception (0 swallowed, 0 uncaught, 1 StopIteration taken by the interpreter)\ncommand: /tmp/ormaos-docs-generate/venv/bin/python ipykernel_launcher\ncode: git commit not read (the working directory is not inside a git repository)\nio: 1 event (file 1)\nnot collected: the block as it runs without ormaos: its environment is changed: `with ormaos.record():` sets ORMAOS_DIR, ORMAOS_PATH and ORMAOS_IO in os.environ while the block runs (the Python processes started inside find the recording through them); when the block ends, each is put back to the value the program had, or removed if it had none\nnot collected: which notebook cell a call is in: the kernel gives every cell a temporary file name (.../ipykernel_<pid>/<number>.py); calls and exceptions are recorded under that name, not under the cell's number, and the file is gone when the kernel stops\nnot collected: io: reads of the 1 file opened at 1887773198.py:10: opened for reading, and no `read` call by Python code was seen on a file of that name: if it was read, that was inside C code (a file that is iterated, `for line in f`, `csv.reader`)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1 | ormaos io r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r2",
+    "exit": 0,
+    "stdout": "r2:c1 drop_key_accounts(rows: list[40 dict]) -> list[34 dict]  /tmp/ipykernel_…/1887773198.py:17  …  task 1\nnext: ormaos exceptions r2\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r3",
+    "exit": 0,
+    "stdout": "r3:c1 add_tax(rows: list[34 dict]) -> list[34 dict]  /tmp/ipykernel_…/1887773198.py:21  …  task 1\nnext: ormaos exceptions r3\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r4",
+    "exit": 0,
+    "stdout": "r4:c1 total(rows: list[34 dict]) -> float  /tmp/ipykernel_…/1887773198.py:25  …  task 1  calls below: 1\n  r4:c2 total.<locals>.<genexpr>(.0: list_iterator) -> NoneType  /tmp/ipykernel_…/1887773198.py:26  …  task 1\nnext: ormaos exceptions r4\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1:e1",
+    "exit": 0,
+    "stdout": "r1:e1 StopIteration: taken by the interpreter\n  raised at   /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/csv.py:177 in DictReader.__next__  [r1:c1]  (not your code; first seen at /tmp/ipykernel_…/1887773198.py:13 in load)\n  left calls   load [r1:c1]\n  handled at  nowhere seen\n  message     not recorded; args: tuple[0]\nnext: ormaos tree r1:c1\n",
+    "stderr": ""
   }
 ]

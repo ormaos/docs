@@ -46,5 +46,53 @@
     "exit": 0,
     "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1:e1",
+    "exit": 0,
+    "stdout": "r1:e1 urllib.error.HTTPError: swallowed\n  raised at   /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611 in HTTPDefaultErrorHandler.http_error_default  [r1:c20]  (not your code; first seen at app.py:20 in ask)\n  left calls   ask [r1:c20]\n  handled at  app.py:28 in summarize  [r1:c19]  and not raised again\n  message     not recorded; args: tuple[0]\n  same type, same handler: 3 in all: r1:e1 r1:e2 r1:e3\nnext: ormaos tree r1:c19 | ormaos io r1:c19 | ormaos tree r1:c20 | ormaos exceptions r1:e2 | ormaos path r1:e1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1 --kind http",
+    "exit": 0,
+    "stdout": "r1: 112 io events (file 101, http 11), showing http\n  5x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 200  at app.py:20 in ask  [r1:i3]\n  3x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 503  at app.py:20 in ask  [r1:i5]\n  3x http POST http://127.0.0.1:…/v1/models/large-1/generate -> 200  at app.py:20 in ask  [r1:i6]\nnext: ormaos io r1:i3 | ormaos io r1:i5 | ormaos io r1:c8 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1:i5",
+    "exit": 0,
+    "stdout": "r1:i5 http POST http://127.0.0.1:…/v1/models/small-1/generate -> 503\n  caused at   app.py:20 in ask  [r1:c20]\n  inside      r1:c1 <module> > r1:c4 main > r1:c19 summarize\n  took        …\nnext: ormaos io r1:c20 | ormaos tree r1:c20 | ormaos io r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1:c19",
+    "exit": 0,
+    "stdout": "inside: r1:c1 <module> > r1:c4 main\nr1:c19 summarize(base: str[22], ticket: dict[2]) -> str[55]  app.py:24  …  io 2  [swallowed 1x urllib.error.HTTPError: r1:e1]  calls below: 2\n  r1:c20 ask(base: str[22], model: str[7], prompt: str[665]) -> raised  app.py:14  …  io 1\n  r1:c25 ask(base: str[22], model: str[7], prompt: str[665]) -> str[55]  app.py:14  …  io 1\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c4 | ormaos exceptions r1:c19\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run --values -- python app.py",
+    "exit": 0,
+    "stdout": "8 tickets summarized, summaries.json written\n",
+    "stderr": "ormaos: r2 exit 0 in …: 1 Python process, 70 calls, 3 exceptions (3 swallowed), 112 io\normaos: swallowed 3x urllib.error.HTTPError at app.py:28, raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611 [r2:e1]\normaos: not collected: io: sockets, at model_server.py:51 (once): a socket was connected or bound there; sockets are not recorded, only HTTP made through http.client or httpx is\normaos: saved in .ormaos/r2, next: ormaos exceptions r2:e1 | ormaos tree r2:c1\n"
+  },
+  {
+    "cmd": "ormaos show r2",
+    "exit": 0,
+    "stdout": "r2 exit 0 in …: 1 Python process, 70 calls, 3 exceptions (3 swallowed, 0 uncaught)\ncommand: python app.py\ncode: git commit not read (the working directory is not inside a git repository)\nswallowed 3x urllib.error.HTTPError at app.py:28 in summarize, raised at /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611  [r2:e1]\nio: 112 events (file 101, http 11)\nio: 98x file write summaries.json from app.py:38  [r2:i15]\nio: 5x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 200 from app.py:20  [r2:i3]\nio: 3x http POST http://127.0.0.1:…/v1/models/small-1/generate -> 503 from app.py:20  [r2:i5]\nio: 3x http POST http://127.0.0.1:…/v1/models/large-1/generate -> 200 from app.py:20  [r2:i6]\nvalues: recorded in this recording (cut at 200 characters, likely secrets written as ***): it holds data of the program\nnot collected: io: sockets, at model_server.py:51 (once): a socket was connected or bound there; sockets are not recorded, only HTTP made through http.client or httpx is\nnever recorded: values of other types, and what is past the size limit, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos exceptions r2:e1 | ormaos tree r2:c1 | ormaos io r2 | ormaos io r2:i15\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r2:c19",
+    "exit": 0,
+    "stdout": "inside: r2:c1 <module> > r2:c4 main\nr2:c19 summarize(base: str[22]=\"http://127.0.0.1:…\", ...) -> str[55]=\"The export to CSV leaves out the last day of the month.\"  app.py:24  …  io 2  [swallowed 1x urllib.error.HTTPError: r2:e1]  calls below: 2\n  r2:c20 ask(base: str[22]=\"http://127.0.0.1:…\", model: str[7]=\"small-1\", ...) -> raised  app.py:14  …  io 1\n  r2:c25 ask(base: str[22]=\"http://127.0.0.1:…\", model: str[7]=\"large-1\", ...) -> str[55]=\"The export to CSV leaves out the last day of the month.\"  app.py:14  …  io 1\nnext: ormaos exceptions r2:e1 | ormaos tree r2:c4 | ormaos exceptions r2:c19\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r2:e1",
+    "exit": 0,
+    "stdout": "r2:e1 urllib.error.HTTPError: swallowed\n  raised at   /tmp/ormaos-docs-python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/urllib/request.py:611 in HTTPDefaultErrorHandler.http_error_default  [r2:c20]  (not your code; first seen at app.py:20 in ask)\n  left calls   ask [r2:c20]\n  handled at  app.py:28 in summarize  [r2:c19]  and not raised again\n  message     \"[]\"  (recorded with --values: cut at a size limit, likely secrets written as ***)\n  same type, same handler: 3 in all: r2:e1 r2:e2 r2:e3\nnext: ormaos tree r2:c19 | ormaos io r2:c19 | ormaos tree r2:c20 | ormaos exceptions r2:e2 | ormaos path r2:e1\n",
+    "stderr": ""
   }
 ]

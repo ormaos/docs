@@ -46,5 +46,35 @@
     "exit": 0,
     "stdout": "r1: 1 logging record (INFO 1), 1 dropped by the level\n  1x INFO httpx \"HTTP Request: %s %s \\\"%s %d %s\\\"\"  dropped by the level  at main.py:14 in main  [r1:l1]\nnext: ormaos logs r1:l1 | ormaos tree r1:c5 | ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos exceptions r1:e1",
+    "exit": 0,
+    "stdout": "r1:e1 KeyError: swallowed\n  raised at   app.py:29 in discount_for  [r1:c12]\n  handled at  app.py:30 in discount_for  [r1:c12]  and not raised again\n  message     not recorded; args: tuple[1 str]\nnext: ormaos tree r1:c12 | ormaos path r1:e1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1:c10 --depth 1",
+    "exit": 0,
+    "stdout": "r1:c10 list_orders(customer_id: int, names: bool, db: sqlite3.Connection) -> dict[2]  app.py:53  …  io 38  thread 2  calls below: 14\n  r1:c11 find_customer(db: sqlite3.Connection, customer_id: int) -> sqlite3.Row  app.py:20  …  io 1  thread 2\n  r1:c12 discount_for(tier: str[5]) -> int  app.py:27  …  thread 2  [swallowed 1x KeyError: r1:e1]\n  r1:c13 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n  r1:c19 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 2  thread 2  calls below: 2\n  r1:c23 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 3  thread 2  calls below: 2\n  r1:c28 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n  r1:c34 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 2  thread 2  calls below: 2\n  r1:c38 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 3  thread 2  calls below: 2\n  r1:c43 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n  r1:c49 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 2  thread 2  calls below: 2\n  r1:c53 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 3  thread 2  calls below: 2\n  r1:c58 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 4  thread 2  calls below: 2\n  r1:c64 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 2  thread 2  calls below: 2\n  r1:c68 order_total(db: sqlite3.Connection, order_id: int) -> int  app.py:49  …  io 3  thread 2  calls below: 2\nnext: ormaos exceptions r1:e1 | ormaos tree r1:c13 | ormaos exceptions r1:c10\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1:c10",
+    "exit": 0,
+    "stdout": "r1:c10 list_orders and the calls below it: 38 io events (sqlite 38)\n  1x sqlite \"SELECT id, name, tier FROM customers WHERE id = ?\"  at app.py:21 in find_customer  [r1:i50]\n  1x sqlite \"SELECT id, placed FROM orders WHERE customer_id = ? ORDER BY placed\"  at app.py:57 in list_orders  [r1:i51]\n  12x sqlite \"SELECT product_id, quantity FROM order_items WHERE order_id = ?\"  at app.py:35 in items_of  [r1:i52]\n  24x sqlite \"SELECT cents FROM products WHERE id = ?\"  at app.py:41 in price_of  [r1:i53]\ncalls directly below: 1 find_customer (1 io), 1 discount_for (no io), 12 order_total (36 io)\nnext: ormaos io r1:i50 | ormaos io r1:i51 | ormaos tree r1:c10\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1 --kind http",
+    "exit": 0,
+    "stdout": "r1: 111 io events (sqlite 110, http 1), showing http\n  1x http GET http://testserver/customers/3/orders -> 200  at main.py:14 in main  [r1:i48]\nnext: ormaos io r1:i48 | ormaos io r1:c5 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos logs r1:l1",
+    "exit": 0,
+    "stdout": "r1:l1 INFO httpx \"HTTP Request: %s %s \\\"%s %d %s\\\"\"  dropped by the level\n  asked at    main.py:14 in main  [r1:c5]\n  inside      r1:c1 <module>\n  outcome     dropped: the level of the logger did not let it through\n  arguments   5, not recorded\nnext: ormaos logs r1:c5 | ormaos tree r1:c5 | ormaos logs r1\n",
+    "stderr": ""
   }
 ]

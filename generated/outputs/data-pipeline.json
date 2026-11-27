@@ -46,5 +46,23 @@
     "exit": 0,
     "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1:c5",
+    "exit": 0,
+    "stdout": "inside: r1:c1 <module> > r1:c2 main\nr1:c5 drop_unpriced(orders: DataFrame[200x4]) -> DataFrame[195x4]  pipeline.py:18  …\n      orders: 200 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 5 null\n      returned: 195 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null\nnext: ormaos tree r1:c2 | ormaos exceptions r1:c5\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --function join_customers",
+    "exit": 0,
+    "stdout": "r1: 1 of the 8 calls matches --function join_customers (1 join_customers; 0 raised)\nr1:c6 join_customers(orders: DataFrame[195x4], customers: DataFrame[40x3]) -> DataFrame[178x6]  pipeline.py:27  …\n      orders: 195 rows x 4 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null\n      customers: 40 rows x 3 columns: customer_id string 0 null, name str 0 null, region str 0 null\n      returned: 178 rows x 6 columns: order_id int64 0 null, customer_id string 0 null, placed str 0 null, amount float64 0 null, name str 0 null, region str 0 null\nnext: ormaos tree r1:c6 | ormaos tree r1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos io r1 --kind file",
+    "exit": 0,
+    "stdout": "r1: 6 io events (file 6), showing file\n  1x file open /sys/fs/cgroup/cpu.max (read) -> raised  at pipeline.py:11 in load_orders  [r1:i1]\n  1x file open /sys/fs/cgroup/cpu/cpu.cfs_quota_us (read) -> raised  at pipeline.py:11 in load_orders  [r1:i2]\n  1x file open /sys/fs/cgroup/cpu/cpu.cfs_period_us (read) -> raised  at pipeline.py:11 in load_orders  [r1:i3]\n  1x file open orders.csv (read)  at pipeline.py:11 in load_orders  [r1:i4]\n  1x file open customers.csv (read)  at pipeline.py:15 in load_customers  [r1:i5]\n  1x file open report.csv (write)  at pipeline.py:37 in write_report  [r1:i6]\nnext: ormaos io r1:i1 | ormaos io r1:i2 | ormaos io r1:c3 | ormaos exceptions r1\n",
+    "stderr": ""
   }
 ]

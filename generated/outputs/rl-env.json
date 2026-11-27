@@ -46,5 +46,41 @@
     "exit": 0,
     "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --function run_episode --limit 5",
+    "exit": 0,
+    "stdout": "r1: 20 of the 1969 calls match --function run_episode (20 run_episode; 0 raised)\nr1:c6 run_episode(env: env.GridEnv, rng: random.Random, returns: list[0]) -> NoneType  run.py:28  …  calls below: 36\nr1:c97 run_episode(env: env.GridEnv, rng: random.Random, returns: list[1 float]) -> NoneType  run.py:28  …  calls below: 32\nr1:c176 run_episode(env: env.GridEnv, rng: random.Random, returns: list[2 float]) -> NoneType  run.py:28  …  calls below: 36\nr1:c267 run_episode(env: env.GridEnv, rng: random.Random, returns: list[3 float]) -> NoneType  run.py:28  …  calls below: 34\nr1:c356 run_episode(env: env.GridEnv, rng: random.Random, returns: list[4 float]) -> NoneType  run.py:28  …  calls below: 54\n... 15 more: --offset 5\nnext: ormaos tree r1:c6 | ormaos tree r1:c97 | ormaos tree r1 --offset 5 --function run_episode | ormaos tree r1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --function GridEnv.step --limit 5",
+    "exit": 0,
+    "stdout": "r1: 363 of the 1969 calls match --function GridEnv.step (363 GridEnv.step; 0 raised)\nr1:c9 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\nr1:c15 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\nr1:c20 GridEnv.step(self: env.GridEnv, action: str[5]) -> tuple[3]  env.py:25  …  calls below: 2\nr1:c25 GridEnv.step(self: env.GridEnv, action: str[2]) -> tuple[3]  env.py:25  …  calls below: 2\nr1:c30 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n... 358 more: --offset 5\nnext: ormaos tree r1:c9 | ormaos tree r1:c15 | ormaos tree r1 --offset 5 --function GridEnv.step | ormaos tree r1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1:c6 --depth 1 --limit 6",
+    "exit": 0,
+    "stdout": "inside: r1:c1 <module> > r1:c4 main\nr1:c6 run_episode(env: env.GridEnv, rng: random.Random, returns: list[0]) -> NoneType  run.py:28  …  calls below: 36\n  r1:c7 GridEnv.reset(self: env.GridEnv) -> tuple[2 int]  env.py:20  …\n  r1:c8 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n  r1:c9 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n  r1:c14 choose(rng: random.Random, position: tuple[2 int], goal: tuple[2 int], explore: float) -> str[4]  run.py:10  …\n  r1:c15 GridEnv.step(self: env.GridEnv, action: str[4]) -> tuple[3]  env.py:25  …  calls below: 2\n... 31 of the 36 calls directly below r1:c6 are not shown (15 choose, 15 GridEnv.step, 1 ended_at_goal): --offset 5\nnext: ormaos tree r1:c6 --offset 5 | ormaos tree r1:c9 | ormaos tree r1:c4 | ormaos exceptions r1:c6\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run --path env.py:step -- python run.py",
+    "exit": 0,
+    "stdout": "20 episodes, mean return -10.55\n",
+    "stderr": "ormaos: r2 exit 0 in …: 1 Python process, 1969 calls, 0 exceptions\normaos: saved in .ormaos/r2, next: ormaos tree r2:c1\n"
+  },
+  {
+    "cmd": "ormaos path r2",
+    "exit": 0,
+    "stdout": "r2: lines recorded in 1 function\n  GridEnv.step env.py:25: 363 calls, 2541 steps  [r2:c9 r2:c15 r2:c20]\nnext: ormaos path r2:c9\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos path r2:c9 --limit 15",
+    "exit": 0,
+    "stdout": "r2:c9 GridEnv.step env.py:25: 7 steps, showing 1-7\n  1    26 |         reward = self._reward()\n  2        call GridEnv._reward [r2:c10] returned\n  3    27 |         self._move(action)\n  4        call GridEnv._move [r2:c12] returned\n  5    28 |         self.steps += 1\n  6    29 |         done = self.position == self.goal or self.steps >= self.limit\n  7    30 |         return self.position, reward, done\nnext: ormaos tree r2:c9\n",
+    "stderr": ""
   }
 ]

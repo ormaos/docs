@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.ormaos.com/schemas/tree.json",
   "title": "ormaos tree document",
-  "description": "The JSON document of kind `tree` that ormaos 0.0.1 prints with --json (tree). Inferred from 10 real documents: a field is required when every one had it.",
+  "description": "The JSON document of kind `tree` that ormaos 0.0.1 prints with --json (tree). Inferred from 26 real documents: a field is required when every one had it.",
   "type": "object",
   "additionalProperties": {
     "anyOf": [
@@ -80,6 +80,9 @@
                           }
                         },
                         {
+                          "type": "boolean"
+                        },
+                        {
                           "type": "integer"
                         },
                         {
@@ -121,7 +124,10 @@
                               {
                                 "type": "object",
                                 "additionalProperties": {
-                                  "type": "number"
+                                  "type": [
+                                    "number",
+                                    "string"
+                                  ]
                                 }
                               },
                               {
@@ -156,31 +162,24 @@
       },
       {
         "type": "object",
-        "properties": {
-          "about": {
-            "type": "string"
-          },
-          "check_order": {
-            "type": "integer"
-          },
-          "fields": {
-            "type": "array",
-            "items": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            },
+            {
               "type": "string"
             }
-          },
-          "file_glob": {
-            "type": "null"
-          },
-          "function": {
-            "type": "string"
-          },
-          "quoting": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
+          ]
         }
       },
       {

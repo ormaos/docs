@@ -46,5 +46,41 @@
     "exit": 0,
     "stdout": "r1: 0 logging records\nnext: ormaos exceptions r1\n",
     "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1:c56",
+    "exit": 0,
+    "stdout": "inside: r1:c1 <module> > r1:c2 main > r1:c55 train_step\nr1:c56 standardize(batch: Tensor[8x4 float32 cpu]) -> Tensor[8x4 float32 cpu]  train.py:32  …\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 26.9506\n      returned: shape 8x4, float32, cpu, nan 8, inf 0, min -1.41653, max 2.45451\nnext: ormaos tree r1:c55 | ormaos exceptions r1:c56\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --function standardize --limit 4",
+    "exit": 0,
+    "stdout": "r1: 40 of the 203 calls match --function standardize (40 standardize; 0 raised)\nr1:c6 standardize(batch: Tensor[8x4 float32 cpu]) -> Tensor[8x4 float32 cpu]  train.py:32  …\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 27.7474\n      returned: shape 8x4, float32, cpu, nan 0, inf 0, min -1.39879, max 1.71224\nr1:c11 standardize(batch: Tensor[8x4 float32 cpu]) -> Tensor[8x4 float32 cpu]  train.py:32  …\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 29.0304\n      returned: shape 8x4, float32, cpu, nan 0, inf 0, min -1.44715, max 1.59425\nr1:c16 standardize(batch: Tensor[8x4 float32 cpu]) -> Tensor[8x4 float32 cpu]  train.py:32  …\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 20.893\n      returned: shape 8x4, float32, cpu, nan 0, inf 0, min -2.00666, max 1.62019\nr1:c21 standardize(batch: Tensor[8x4 float32 cpu]) -> Tensor[8x4 float32 cpu]  train.py:32  …\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 26.9984\n      returned: shape 8x4, float32, cpu, nan 0, inf 0, min -1.74082, max 1.40948\n... 36 more: --offset 4\nnext: ormaos tree r1:c6 | ormaos tree r1:c11 | ormaos tree r1 --offset 4 --function standardize | ormaos tree r1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos tree r1 --function train_step --limit 3",
+    "exit": 0,
+    "stdout": "r1: 40 of the 203 calls match --function train_step (40 train_step; 0 raised)\nr1:c5 train_step(model: torch.nn.modules.container.Sequential, optimizer: torch.optim.adam.Adam, ...) -> float  train.py:50  …  calls below: 4\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 27.7474\n      minutes: shape 8, float32, cpu, nan 0, inf 0, min 28.5324, max 123.528\nr1:c10 train_step(model: torch.nn.modules.container.Sequential, optimizer: torch.optim.adam.Adam, ...) -> float  train.py:50  …  calls below: 4\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 29.0304\n      minutes: shape 8, float32, cpu, nan 0, inf 0, min 30.2604, max 134.456\nr1:c15 train_step(model: torch.nn.modules.container.Sequential, optimizer: torch.optim.adam.Adam, ...) -> float  train.py:50  …  calls below: 4\n      batch: shape 8x4, float32, cpu, nan 0, inf 0, min 0, max 20.893\n      minutes: shape 8, float32, cpu, nan 0, inf 0, min 33.8778, max 95.9466\n... 37 more: --offset 3\nnext: ormaos tree r1:c5 | ormaos tree r1:c10 | ormaos tree r1 --offset 3 --function train_step | ormaos tree r1 | ormaos exceptions r1\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos run --only context,exceptions,io -- python train.py",
+    "exit": 0,
+    "stdout": "trained 40 steps, last loss 379.2, checkpoint model.pt\n",
+    "stderr": "ormaos: r2 exit 0 in …: 1 Python process, 0 calls, 0 exceptions, 10 io\normaos: saved in .ormaos/r2\n"
+  },
+  {
+    "cmd": "ormaos show r2",
+    "exit": 0,
+    "stdout": "r2 exit 0 in …: 1 Python process, 0 calls, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python train.py\ncode: git commit not read (the working directory is not inside a git repository)\nrecorded only: context, exceptions, io\nio: 10 events (file 10)\nnever recorded: values, and 17 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos io r2\n",
+    "stderr": ""
+  },
+  {
+    "cmd": "ormaos diff r1 r2",
+    "exit": 0,
+    "stdout": "r1 -> r2, matched by place in the code and order, not by address\n  r1: exit 0, 203 calls, 0 exceptions, 10 io events\n  r2: exit 0, 0 calls, 0 exceptions, 10 io events\ncapabilities: calls context dataframes exceptions io logs tensors in r1, context exceptions io in r2\ncalls: not compared (calls not recorded in r2)\nexceptions: the same in both (0 groups)\nio: the same in both (10 groups)\nlogs: not compared (logs not recorded in r2)\ndata: not compared (dataframes and tensors not recorded in r2)\nnot collected only in r1: logs with no line of user code\nnot compared: values, shapes of arguments and results, durations, cpu and memory, the lines of `path`, which process or thread an event was in, the versions of the code\nnext: ormaos show r1 | ormaos show r2\n",
+    "stderr": ""
   }
 ]
