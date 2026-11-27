@@ -69,8 +69,6 @@ The schemas below are inferred from every `--json` document that [`scripts/gener
 
 {% schema kind="list" /%}
 
-{% output example="order-sync" cmd="ormaos list --json" /%}
-
 ## status
 
 {% schema kind="status" /%}

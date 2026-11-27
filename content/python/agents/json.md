@@ -17,6 +17,8 @@ description: Every reading verb prints one JSON document on stdout with --json, 
 
 ## One exception, as JSON
 
+On this site, a number that changes from run to run (a time, a duration) is written `"…"`; ormaos prints a number there.
+
 {% output example="order-sync" cmd="ormaos exceptions r1:e1 --json" /%}
 
 ## Errors are JSON too

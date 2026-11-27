@@ -114,10 +114,13 @@ class Session:
             ["bash", "-c", cmd], cwd=self.folder, env=self.env, text=True,
             capture_output=True, stdin=subprocess.DEVNULL, timeout=900,
         )
+        stdout = done.stdout
+        if " --json" in cmd and stdout.strip().startswith("{"):
+            stdout = json.dumps(normalize_json(json.loads(stdout)), indent=2, ensure_ascii=False) + "\n"
         entry = {
             "cmd": cmd,
             "exit": done.returncode,
-            "stdout": normalize(done.stdout),
+            "stdout": normalize(stdout),
             "stderr": normalize(done.stderr),
         }
         if shell_only:
@@ -164,8 +167,23 @@ def normalize(text: str) -> str:
     return text
 
 
+# In a JSON answer that is shown, the fields that hold times, durations,
+# sizes and process ids.
+VOLATILE_KEY = re.compile(
+    r"^(t|t_.*|.*_(s|ms|us|ns)|started.*|ended.*|unix|duration.*|cpu.*|rss.*|memory.*|pid|ppid|bytes|size)$"
+)
+
+
 def normalize_json(doc: Any) -> Any:
-    """For the schemas only the structure matters."""
+    """The JSON answer as shown: volatile numbers written "…"."""
+    if isinstance(doc, dict):
+        return {
+            k: "…" if VOLATILE_KEY.match(k) and isinstance(v, (int, float)) and not isinstance(v, bool)
+            else normalize_json(v)
+            for k, v in doc.items()
+        }
+    if isinstance(doc, list):
+        return [normalize_json(v) for v in doc]
     return doc
 
 
@@ -205,9 +223,9 @@ def order_sync(examples: Path, env: dict[str, str]) -> Session:
         "ormaos status",
     ]:
         s.read(cmd)
-    # Two answers kept as JSON, to show what --json prints.
+    # One answer kept as JSON, to show what --json prints. (A document with
+    # times in it, such as `list --json`, would differ from run to run.)
     s.run("ormaos exceptions r1:e1 --json")
-    s.run("ormaos list --json")
     s.run("./reset.sh", shell_only=True)
     s.run("ormaos run --path job.py:sync_orders -- python job.py")
     s.read("ormaos path r2")

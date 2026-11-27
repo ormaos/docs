@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.ormaos.com/schemas/list.json",
   "title": "ormaos list document",
-  "description": "The JSON document of kind `list` that ormaos 0.0.1 prints with --json (list). Inferred from 10 real documents: a field is required when every one had it.",
+  "description": "The JSON document of kind `list` that ormaos 0.0.1 prints with --json (list). Inferred from 9 real documents: a field is required when every one had it.",
   "type": "object",
   "properties": {
     "kind": {
