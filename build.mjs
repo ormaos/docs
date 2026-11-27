@@ -245,11 +245,16 @@ for (const page of pages.values()) {
 
 // ------------------------------------------------------------------ outputs
 
-function findOutput(example, cmd) {
+// The n-th run of a command (1-based); n is required when the command was
+// run more than once in that example.
+function findOutput(example, cmd, n) {
   const list = outputs[example];
   if (!list) return { error: `no generated outputs for example "${example}" (generated/outputs/)` };
-  const entry = list.find((e) => e.cmd === cmd);
-  if (!entry) return { error: `no output of \`${cmd}\` in generated/outputs/${example}.json: add it to scripts/generate.py` };
+  const found = list.filter((e) => e.cmd === cmd);
+  if (!found.length) return { error: `no output of \`${cmd}\` in generated/outputs/${example}.json: add it to scripts/generate.py` };
+  if (found.length > 1 && !n) return { error: `\`${cmd}\` was run ${found.length} times in ${example}: add n="1" to n="${found.length}"` };
+  const entry = found[(Number(n) || 1) - 1];
+  if (!entry) return { error: `\`${cmd}\` was run ${found.length} times in ${example}, not ${n}` };
   return { entry };
 }
 
@@ -282,7 +287,7 @@ function paintAnswer(text, { first = true } = {}) {
 }
 
 function outputBlock(example, cmd, attrs) {
-  const { entry } = findOutput(example, cmd);
+  const { entry } = findOutput(example, cmd, attrs.n);
   const stream = attrs.stream || "both";
   let out = "";
   if (stream !== "stderr" && entry.stdout) {
@@ -308,7 +313,7 @@ function outputBlock(example, cmd, attrs) {
 }
 
 function outputMarkdown(example, cmd, attrs) {
-  const { entry } = findOutput(example, cmd);
+  const { entry } = findOutput(example, cmd, attrs.n);
   const stream = attrs.stream || "both";
   let out = `$ ${cmd}\n`;
   if (stream !== "stderr" && entry.stdout) out += pickLines(entry.stdout, attrs.lines);
@@ -325,7 +330,7 @@ for (const page of pages.values()) {
         fail(page.file, lineOf(node), 'output needs example="..." and cmd="..."');
         continue;
       }
-      const { error } = findOutput(example, cmd);
+      const { error } = findOutput(example, cmd, node.attributes.n);
       if (error) fail(page.file, lineOf(node), error);
     }
     if (node.type === "tag" && node.tag === "cli" && !cli.verbs.some((v) => v.name === node.attributes.verb)) {
@@ -480,6 +485,7 @@ const config = {
         cmd: { type: String, required: true },
         stream: { type: String, matches: ["both", "stdout", "stderr"] },
         lines: { type: String },
+        n: { type: String },
       },
       transform(node) {
         return placeholder(outputBlock(node.attributes.example, node.attributes.cmd, node.attributes));
