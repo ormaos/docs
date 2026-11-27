@@ -7,7 +7,7 @@ description: Runs a command unchanged, records the Python processes it starts in
 
 Everything after `--` is the command, as you would type it. The command runs with its own stdin, stdout and stderr. The summary, at most five lines, goes to stderr after the command ends, each line starting with `ormaos:`.
 
-{% output example="order-sync" cmd="ormaos run -- python job.py" /%}
+{% output example="order-sync" cmd="ormaos run -- python job.py" n="1" /%}
 
 ## Arguments
 

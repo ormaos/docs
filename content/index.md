@@ -8,7 +8,7 @@ You put `ormaos run --` in front of a command. The program runs unchanged, with 
 
 A small command line reads the recording. Every answer is short and ends with `next:`, the commands for the next question.
 
-{% output example="order-sync" cmd="ormaos run -- python job.py" /%}
+{% output example="order-sync" cmd="ormaos run -- python job.py" n="1" /%}
 
 The job printed `sync finished: OK`. The four lines after it are Ormaos, on stderr: six exceptions were raised in `validate.py` and handled at `job.py:57` without being raised again, and one file was opened and read in a way Ormaos could not see. Ormaos shows what happened; you, or your coding agent, decide whether that is what should have happened.
 

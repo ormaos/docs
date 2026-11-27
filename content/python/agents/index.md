@@ -27,7 +27,7 @@ ormaos diff r1 r2
 
 ## What the summary looks like
 
-{% output example="order-sync" cmd="ormaos run -- python job.py" /%}
+{% output example="order-sync" cmd="ormaos run -- python job.py" n="1" /%}
 
 Read it as facts: one Python process, how many calls, how many exceptions and how many of them were swallowed, how many I/O events. The second line names the largest group of swallowed exceptions, with an address. The `not collected` line says what the recording does not have.
 

@@ -5,7 +5,7 @@ description: Every recording lists what it could not record, with the reason, so
 
 A count in a recording is a count of what was recorded. Every recording also says what it could not record and why, in `not_collected`. The summary shows the first note; `ormaos show` shows all of this run's notes; `ormaos show --full` also lists every kind of thing that is never recorded, with the reason.
 
-{% output example="order-sync" cmd="ormaos run -- python job.py" /%}
+{% output example="order-sync" cmd="ormaos run -- python job.py" n="1" /%}
 
 Here the job opened `data/orders.csv` and no `read` call by Python code was seen: the file was iterated, which happens inside C code. So the recording does not say how the file was read, and says so.
 

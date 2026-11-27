@@ -23,7 +23,7 @@ source .venv/bin/activate
 ormaos run -- python job.py
 ```
 
-{% output example="order-sync" cmd="ormaos run -- python job.py" /%}
+{% output example="order-sync" cmd="ormaos run -- python job.py" n="1" /%}
 
 The first line is the job's own output, unchanged. The others are the summary, on stderr, at most five lines, each starting with `ormaos:`. Durations change from run to run; on this site they are written `…`.
 
@@ -65,7 +65,7 @@ ormaos diff r1 r3
 
 ## What you have now
 
-{% output example="order-sync" cmd="ormaos list" /%}
+{% output example="order-sync" cmd="ormaos list" n="2" /%}
 
 ## Next
 
