@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="Ormaos">
+  <rect x="96" y="32" width="128" height="64"/>
+  <rect x="32" y="96" width="64" height="128"/>
+  <rect x="224" y="96" width="64" height="128"/>
+  <rect x="96" y="224" width="128" height="64"/>
+</svg>

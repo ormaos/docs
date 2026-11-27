@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Get started",
+    "pages": ["/", "/python/install/", "/python/quickstart/"]
+  },
+  {
+    "title": "For agents",
+    "pages": [
+      "/python/agents/",
+      "/python/agents/reading-order/",
+      "/python/agents/addresses/",
+      "/python/agents/json/",
+      "/python/agents/exit-codes/",
+      "/python/agents/program-data/"
+    ]
+  },
+  {
+    "title": "Concepts",
+    "pages": [
+      "/python/concepts/recording/",
+      "/python/concepts/shapes-and-values/",
+      "/python/concepts/not-collected/",
+      "/python/concepts/exceptions/",
+      "/python/concepts/addresses/",
+      "/python/concepts/subprocesses/",
+      "/python/concepts/overhead/",
+      "/python/concepts/privacy/"
+    ]
+  },
+  {
+    "title": "Guides",
+    "pages": [
+      "/python/guides/web-backend/",
+      "/python/guides/data-pipeline/",
+      "/python/guides/notebook/",
+      "/python/guides/ml-training/",
+      "/python/guides/rl-environment/",
+      "/python/guides/llm-app/",
+      "/python/guides/scheduled-job/",
+      "/python/guides/agent-change/"
+    ]
+  },
+  {
+    "title": "Reference",
+    "pages": [
+      "/python/reference/cli/",
+      "/python/reference/cli/run/",
+      "/python/reference/cli/show/",
+      "/python/reference/cli/tree/",
+      "/python/reference/cli/exceptions/",
+      "/python/reference/cli/path/",
+      "/python/reference/cli/io/",
+      "/python/reference/cli/logs/",
+      "/python/reference/cli/diff/",
+      "/python/reference/cli/list/",
+      "/python/reference/cli/status/",
+      "/python/reference/cli/guide/",
+      "/python/reference/record/",
+      "/python/reference/environment/",
+      "/python/reference/exit-codes/",
+      "/python/reference/recording-files/",
+      "/python/reference/json-output/",
+      "/python/reference/limits/"
+    ]
+  },
+  {
+    "title": "Examples",
+    "pages": [
+      "/examples/",
+      "/examples/order-sync/",
+      "/examples/web-backend/",
+      "/examples/data-pipeline/",
+      "/examples/notebook/",
+      "/examples/ml-training/",
+      "/examples/rl-env/",
+      "/examples/ai-app/",
+      "/examples/agent-change/"
+    ]
+  },
+  {
+    "title": "Benchmarks",
+    "pages": ["/examples/benchmarks/"]
+  },
+  {
+    "title": "Not yet",
+    "pages": ["/not-yet/"]
+  }
+]
