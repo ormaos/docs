@@ -1,0 +1,11 @@
+{
+  "python": "3.14.4",
+  "ormaos-python": {
+    "repository": "https://github.com/ormaos/ormaos-python",
+    "commit": "968f69776c7c4f9ef5c04867ed7a0c229786bc19"
+  },
+  "ormaos-examples": {
+    "repository": "https://github.com/ormaos/ormaos-examples",
+    "commit": "6e27be59220856263a6a5905400d8630dafe73dd"
+  }
+}

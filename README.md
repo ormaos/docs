@@ -1,0 +1,41 @@
+# ormaos/docs
+
+The documentation site of [Ormaos](https://ormaos.com), served at https://docs.ormaos.com.
+
+Ormaos records what happened inside a Python execution and shows it to a developer and to their coding agent. These docs describe [ormaos-python](https://github.com/ormaos/ormaos-python) and [ormaos-examples](https://github.com/ormaos/ormaos-examples) at the commits pinned in [`sources.json`](sources.json). Every command output on the site comes from running the real command line at those commits.
+
+## Build
+
+```bash
+npm ci
+npm run build      # writes dist/
+npm run serve      # serves dist/ at http://localhost:8788
+```
+
+For every page the build writes `/<path>/` (HTML) and `/<path>.md` (Markdown), and also `/llms.txt`, `/llms-full.txt`, `/<section>/llms.txt` and `/schemas/*.json`.
+
+## The outputs
+
+```bash
+python3 scripts/generate.py           # runs the CLI at the pinned commits, writes generated/
+python3 scripts/generate.py --check   # exit 1 when generated/ is not what a fresh run writes
+```
+
+Needs Linux, git and [uv](https://docs.astral.sh/uv/). `generated/` is committed; the site build only reads it.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `content/` | the pages, in [Markdoc](https://markdoc.dev); folders follow the repositories |
+| `nav.json` | the navigation, by task |
+| `build.mjs` | the build |
+| `assets/`, `static/` | CSS, the client script, icons |
+| `scripts/generate.py` | writes `generated/` |
+| `functions/_middleware.js` | answers `Accept: text/markdown` with the Markdown of a page (Cloudflare Pages) |
+
+See [AGENTS.md](AGENTS.md) for the rules every page follows.
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE).
