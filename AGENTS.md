@@ -38,3 +38,9 @@ Public, Apache 2.0.
 - Small commits in English, imperative mood.
 - To describe a new commit of ormaos-python or ormaos-examples: change `sources.json`, run `scripts/generate.py`, fix what the build reports, commit.
 - Never deploy from here, never `push --force`.
+
+## Done means documented
+
+- A change is done only when every document it affects is updated in the same push: the repository's `README.md` and `AGENTS.md`, and the pages of https://docs.ormaos.com that describe it.
+- The docs live here, in `content/`. When a change is in ormaos-python or ormaos-examples, the docs need `sources.json` bumped to the new commit and `python3 scripts/generate.py` run, then `python3 scripts/generate.py --check`.
+- When the doc to update is in another repository than the one being changed, the report of the session says which page needs which change.
