@@ -17,7 +17,7 @@ Every command output on this site is the output of the real `ormaos` command lin
 | [ai-app](/examples/ai-app/) | an app that calls a model API over HTTP, here a local stand-in | standard library | [LLM app](/python/guides/llm-app/) |
 | [agent-change](/examples/agent-change/) | a git repository and a change a coding agent made to it | standard library, git | [Agent checking a change](/python/guides/agent-change/) |
 
-The source of each is in [ormaos-examples](https://github.com/ormaos/ormaos-examples/tree/25260df5cde8378f98db6735c25a3af53de398cc). Each program prints one ordinary line, and in each execution something happened that the line does not say.
+The source of each is in [ormaos-examples](https://github.com/ormaos/ormaos-examples/tree/71805f2fcb9843ff6d703bf66f6734270ea2ddbe). Each program prints one ordinary line, and in each execution something happened that the line does not say.
 
 ## Run one yourself
 

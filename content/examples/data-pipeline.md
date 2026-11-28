@@ -5,7 +5,7 @@ description: A monthly revenue report made with pandas from two CSV exports, and
 
 A monthly report made with pandas from two exports: `orders.csv` (one row per order: `order_id`, `customer_id`, `placed`, `amount`; 200 orders of October) and `customers.csv` (`customer_id`, `name`, `region`). The pipeline drops the orders that have no amount yet, drops repeated order numbers when there are any, joins each order to its customer, sums the amounts by region and writes `report.csv`.
 
-- Source: [`ormaos-examples/use-cases/data-pipeline`](https://github.com/ormaos/ormaos-examples/tree/25260df5cde8378f98db6735c25a3af53de398cc/use-cases/data-pipeline)
+- Source: [`ormaos-examples/use-cases/data-pipeline`](https://github.com/ormaos/ormaos-examples/tree/71805f2fcb9843ff6d703bf66f6734270ea2ddbe/use-cases/data-pipeline)
 - Guide: [Data pipeline](/python/guides/data-pipeline/)
 
 ## Run it

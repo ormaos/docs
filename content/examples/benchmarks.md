@@ -7,14 +7,14 @@ The benchmark `agent-bench/knows2` of ormaos-examples asks: does an agent know w
 
 ## The run
 
-{% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}The run of 2026-11-27: N = 108 runs (9 tasks x 4 arms x 3 runs), model claude-opus-5-5{% /measured %}.
+{% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}The run of 2026-11-28, in the controlled environment of{% /measured %} `agent-bench/harness` (container, network limited to the model host): a new container per run, on a network whose only way out is a proxy that allows the model's host. {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}N = 108 runs (9 tasks x 4 arms x 3 runs), Claude Code 2.1.322, model claude-opus-5-5{% /measured %}. Each situation, run 1 of each arm, and the earlier run of 2026-11-27, kept apart from this one, are on the [knows2 page of ormaos.com](https://ormaos.com/benchmarks/knows2/).
 
 | Arm | Added to the folder | Mean score ({% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}95% bootstrap interval{% /measured %}) | Right, null, wrong |
 |---|---|---|---|
-| `none` | nothing | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}0.71 (0.59 to 0.83){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}153, 60, 0{% /measured %} |
-| `raw` | a VizTracer trace, default settings | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}0.87 (0.79 to 0.95){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}186, 27, 0{% /measured %} |
-| `ormaos` | the recording of `ormaos run`, default settings | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}0.93 (0.88 to 0.97){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}198, 14, 1{% /measured %} |
-| `ormaos-values` | the recording of `ormaos run --values` | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}0.95 (0.90 to 0.99){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}202, 11, 0{% /measured %} |
+| `none` | nothing | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}none 0.68 (0.54 to 0.82){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}none 147, 66, 0{% /measured %} |
+| `raw` | a VizTracer trace, default settings | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}raw 0.87 (0.79 to 0.95){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}raw 186, 27, 0{% /measured %} |
+| `ormaos` | the recording of `ormaos run`, default settings | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos 0.95 (0.90 to 0.99){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos 202, 10, 1{% /measured %} |
+| `ormaos-values` | the recording of `ormaos run --values` | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos-values 0.95 (0.90 to 0.99){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos-values 202, 11, 0{% /measured %} |
 
 The right, null and wrong counts are of the {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}213 answers of each arm{% /measured %}. The score of a run is the share of the task's kept questions that are right.
 
@@ -34,4 +34,4 @@ The README lists them; among them:
 - The oracle and the rule of each question were written by the makers of Ormaos, after reading the questions and before any agent ran.
 - One model, one prompt per arm, one tracer with its default settings.
 
-Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/25260df5cde8378f98db6735c25a3af53de398cc/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.
+Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/71805f2fcb9843ff6d703bf66f6734270ea2ddbe/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.

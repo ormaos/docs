@@ -25,7 +25,7 @@ The medians. The CPU workload is the worst case: the cost grows with the number 
 | calls, exceptions and path | {% measured source="../ormaos-python/bench/RESULTS.md" %}2741.4 ms (x33.58){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}141.7 ms (x4.10){% /measured %} |
 | calls, exceptions and io (the default) | {% measured source="../ormaos-python/bench/RESULTS.md" %}2798.2 ms (x34.28){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}265.7 ms (x7.69){% /measured %} |
 
-The machine, the spread of the runs (p25 to p75, min to max) and what each recording held are in [bench/RESULTS.md](https://github.com/ormaos/ormaos-python/blob/968f69776c7c4f9ef5c04867ed7a0c229786bc19/bench/RESULTS.md). These are two workloads on one machine; another program has another number of calls per second, and another cost.
+The machine, the spread of the runs (p25 to p75, min to max) and what each recording held are in [bench/RESULTS.md](https://github.com/ormaos/ormaos-python/blob/ac4db102d3465dc4154d403a2c3dc425cfc42a49/bench/RESULTS.md). These are two workloads on one machine; another program has another number of calls per second, and another cost.
 
 ## Recording less
 
