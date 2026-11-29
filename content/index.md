@@ -12,6 +12,8 @@ A small command line reads the recording. Every answer is short and ends with `n
 
 The job printed `sync finished: OK`. The four lines after it are Ormaos, on stderr: six exceptions were raised in `validate.py` and handled at `job.py:57` without being raised again, and one file was opened for reading with no `read` call by Python code seen on it. Ormaos shows what happened; you, or your coding agent, decide whether that is what should have happened.
 
+To read a recording without installing anything, [the demo](https://ormaos.com/demo/) is a terminal in the browser with two jobs already recorded; every command of a `next:` line is a button.
+
 ## Start here
 
 {% cards %}

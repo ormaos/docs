@@ -662,7 +662,7 @@ function layout(page, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.front.description)}">
-<link rel="canonical" href="${SITE}${page.route}">
+${page.route === "/404" ? "" : `<link rel="canonical" href="${SITE}${page.route}">`}
 <link rel="alternate" type="text/markdown" href="${page.mdPath}" title="This page as Markdown">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:title" content="${esc(page.front.title)}">
@@ -689,6 +689,7 @@ function layout(page, body) {
       <div id="search-results" class="search-results" role="listbox" hidden></div>
     </div>
     <div class="topbar-links">
+      <a href="https://ormaos.com/demo/">Demo</a>
       <a href="/llms.txt" class="hide-narrow">llms.txt</a>
       <a href="https://ormaos.com" class="hide-narrow">ormaos.com</a>
       <a href="https://github.com/ormaos/ormaos-python" class="gh" aria-label="ormaos-python on GitHub">${GITHUB}</a>
@@ -716,7 +717,7 @@ function layout(page, body) {
     ${pager}
     <footer class="footer">
       <p>Describes ormaos ${esc(versions.ormaos)} at <a href="${sources["ormaos-python"].repository}/tree/${sources["ormaos-python"].commit}"><code>ormaos-python@${sources["ormaos-python"].commit.slice(0, 7)}</code></a> and <a href="${sources["ormaos-examples"].repository}/tree/${sources["ormaos-examples"].commit}"><code>ormaos-examples@${sources["ormaos-examples"].commit.slice(0, 7)}</code></a>. Outputs from Python ${esc(versions.python)} on Linux.</p>
-      <p><a href="https://github.com/ormaos/docs/blob/main/${path.relative(ROOT, page.file)}">Edit this page</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://ormaos.com">ormaos.com</a> · Apache 2.0</p>
+      <p><a href="https://github.com/ormaos/docs/blob/main/${path.relative(ROOT, page.file)}">Edit this page</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://ormaos.com">ormaos.com</a> · <a href="https://ormaos.com/privacy">Privacy</a> · Apache 2.0</p>
     </footer>
   </main>
   ${tocHtml(page)}
