@@ -5,7 +5,7 @@ description: A FastAPI service over SQLite with one route, called once through i
 
 A small FastAPI service over a SQLite database of customers, products and orders, with one route: `GET /customers/{customer_id}/orders`, the customer's orders each with its total (`?names=1` adds the product names). A gold customer gets 10 percent off, a silver one 5. `main.py` builds `orders.db` and asks for the orders of customer 3 through `fastapi.testclient`. Files: `store.py` (schema, seed data, `connect()`), `app.py` (the app and its route), `main.py` (one request).
 
-- Source: [`ormaos-examples/use-cases/web-backend`](https://github.com/ormaos/ormaos-examples/tree/dad9ed93a2b8e0e3fd0d8c760be3c9999c4bd12b/use-cases/web-backend)
+- Source: [`ormaos-examples/use-cases/web-backend`](https://github.com/ormaos/ormaos-examples/tree/07e437e05dcfe50e15346b41e8573ee4d2e63741/use-cases/web-backend)
 - Guide: [Web backend](/python/guides/web-backend/)
 
 ## Run it

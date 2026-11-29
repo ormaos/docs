@@ -5,7 +5,7 @@ description: A job that applies orders to an inventory in SQLite and prints sync
 
 A job that reads orders from a CSV file, checks each one, and applies it to an inventory in SQLite. It prints `sync finished: OK`. It is the demo of the README of ormaos-python, and the program of the [Quickstart](/python/quickstart/).
 
-- Source: [`ormaos-examples/order-sync`](https://github.com/ormaos/ormaos-examples/tree/dad9ed93a2b8e0e3fd0d8c760be3c9999c4bd12b/order-sync)
+- Source: [`ormaos-examples/order-sync`](https://github.com/ormaos/ormaos-examples/tree/07e437e05dcfe50e15346b41e8573ee4d2e63741/order-sync)
 - Guide: [Scheduled job](/python/guides/scheduled-job/)
 
 ## Run it
