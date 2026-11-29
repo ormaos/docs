@@ -44,6 +44,6 @@ If Ormaos fails, the program runs unchanged: every callback is guarded, and on a
 
 ## A recording that is not complete
 
-The recorder writes while the program runs, so a recording can be read while the program is still running, and after `kill -9`. Each recording has a state: `complete`, `incomplete` or `in progress`. For every process that a signal ended, `ormaos show` says which signal and who sent it:
+The recorder writes while the program runs, so a recording can be read while the program is still running, and after `kill -9`. Each recording has a state: `complete`, `incomplete` or `in progress`. For every process that a signal ended, the summary of the run and `ormaos show` say which signal, and who sent it when the program sent it (here the program ended itself with `os.kill`):
 
 {% output example="exit-codes" cmd="ormaos run -- python term.py" /%}

@@ -18,7 +18,7 @@ An exception is recorded when it passes through your code: where it was raised, 
 | `ended at await` | the `StopIteration` that hands over the result of an awaited future (see below) |
 | `no handler seen` | it left your code and no handler was seen |
 
-`ormaos exceptions` lists swallowed exceptions first. `ormaos show` and the summary group them by type, place raised and place handled.
+`ormaos exceptions` lists swallowed exceptions first. `ormaos show` and the summary group them by type and place handled.
 
 ## Raised inside a library
 

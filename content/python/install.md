@@ -5,7 +5,7 @@ description: Install ormaos from GitHub into the Python environment that runs yo
 
 ## Requirements
 
-- Python 3.12 or newer. Ormaos records with `sys.monitoring`, which Python 3.12 added. On an older Python, `ormaos guide` says that only the context of the command can be recorded.
+- Python 3.12 or newer. Ormaos records with `sys.monitoring`, which Python 3.12 added. The package requires it: `pip` and `uv` refuse to install it on an older Python.
 - Linux. Windows and macOS are not tested (see [Not yet](/not-yet/)).
 - No other package: the `ormaos` package uses only the Python standard library.
 
@@ -40,7 +40,7 @@ There is no package on PyPI yet; install from GitHub.
 
 {% output example="order-sync" cmd="ormaos status" /%}
 
-`starts by itself under run: yes` means the package installed its `.pth` file, so every Python process that the command starts, in this environment, is recorded. A Python of another environment, or one started with `-S`, is not; the recording says how many such processes it missed. See [Subprocesses and child processes](/python/concepts/subprocesses/).
+``starts by itself under `run`: yes`` means the package installed its `.pth` file, so every Python process that the command starts, in this environment, is recorded. A Python of another environment, or one started with `-S`, is not; the recording says how many such processes it missed. See [Subprocesses and child processes](/python/concepts/subprocesses/).
 
 ## Tell your coding agent
 

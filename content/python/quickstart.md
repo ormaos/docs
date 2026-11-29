@@ -49,17 +49,32 @@ And the I/O of that call and the calls below it, grouped by statement and by lin
 
 {% output example="order-sync" cmd="ormaos io r1:e1" /%}
 
-## Change the code, record again, compare
+## Record lines, inside one function
 
-Here `parse.py` is changed as in the README of ormaos-python: the SKU is cleaned when a row is read (`sku=row["sku"].strip().upper(),`). Then the job is recorded again. The run in between, `r2`, recorded lines with `--path`.
+`--path` records, in a scope you name, every line that ran. This is `r2`:
 
 ```bash
+./reset.sh
+ormaos run --path job.py:sync_orders -- python job.py
+ormaos path r2:e1 --limit 12
+```
+
+{% output example="order-sync" cmd="ormaos path r2:e1 --limit 12" /%}
+
+## Change the code, record again, compare
+
+Change `parse.py` as in the README of ormaos-python, so that the SKU is cleaned when a row is read, then record the job again. This is `r3`:
+
+```bash
+sed -i 's/sku=row\["sku"\],/sku=row["sku"].strip().upper(),/' parse.py
 ./reset.sh
 ormaos run -- python job.py
 ormaos diff r1 r3
 ```
 
 {% output example="order-sync" cmd="ormaos diff r1 r3" /%}
+
+This output was made in a copy of `order-sync` that is not a git repository, so it has no `code:` line, and the last line says that the versions of the code were not compared. In your clone of ormaos-examples, `diff` also prints `code:`, with the commit you cloned and the change in `parse.py`.
 
 `diff` matches calls, exceptions, I/O and logging records by place in the code and by order, never by address. It says what each recording has, with the counts; it does not say which one is right.
 

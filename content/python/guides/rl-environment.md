@@ -17,7 +17,7 @@ ormaos run -- python run.py
 
 {% output example="rl-env" cmd="ormaos tree r1 --function run_episode --limit 5" /%}
 
-`returns: list[0]`, `list[1 float]`, ... is the list of returns as each episode received it. `calls below` counts the calls inside each episode.
+`returns: list[0]`, `list[1 float]`, ... is the list of returns as each episode received it. `calls below` counts the calls made directly by each episode, not the calls inside those.
 
 ## What happened inside one episode?
 

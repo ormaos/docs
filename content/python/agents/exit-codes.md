@@ -16,17 +16,20 @@ A command ended by a signal gives 128 plus the signal number, as a shell reports
 
 The recording is then `(incomplete)`, and `not collected` says which process may miss its last events.
 
-When the command cannot be started, `ormaos run` exits with `127` (not found) or `126` (not runnable), and nothing is recorded:
+When the command cannot be started, `ormaos run` exits with `127` (not found) or `126` (not runnable). A recording is still written, with the context of the command and no Python process:
 
 {% output example="exit-codes" cmd="ormaos run -- no-such-program" /%}
 
-## A reading verb: 0, 1 or 2
+{% output example="exit-codes" cmd="ormaos list" /%}
+
+## A reading verb: 0, 1, 2 or 141
 
 | Code | Meaning |
 |---|---|
 | `0` | it answered |
 | `1` | the question has no answer: no such recording or address, nothing recorded there, a recording that cannot be read |
 | `2` | the command line was not understood |
+| `141` | its stdout was closed before it had written everything (`ormaos tree r1 \| head -3`): it ends there and says nothing |
 
 The reason is on stderr, or in the JSON document with `--json`.
 

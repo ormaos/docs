@@ -1,0 +1,14 @@
+[
+  {
+    "cmd": "ormaos run -- python send.py --token abc --mode=fast",
+    "exit": 0,
+    "stdout": "sent\n",
+    "stderr": "ormaos: r1 exit 0 in …: 1 Python process, 1 call, 0 exceptions\normaos: saved in .ormaos/r1, next: ormaos tree r1:c1\n"
+  },
+  {
+    "cmd": "ormaos show",
+    "exit": 0,
+    "stdout": "r1 exit 0 in …: 1 Python process, 1 call, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python send.py --token <str[3]> --mode=<str[4]>\ncode: git commit not read (the working directory is not inside a git repository)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1\n",
+    "stderr": ""
+  }
+]

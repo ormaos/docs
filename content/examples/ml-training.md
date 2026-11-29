@@ -5,7 +5,7 @@ description: A small PyTorch model trained on CPU to predict delivery minutes, a
 
 A PyTorch model, trained on CPU, that predicts the minutes a delivery takes from four features: distance, number of parcels, hour of the day and a weekend flag. The data is made by the script, the same every time. Each batch of 8 rows is standardized, the model takes one Adam step per batch, and a batch whose loss is not a finite number is left out. The weights are saved to `model.pt`. The loss can differ in the last digits from one build of torch to another.
 
-- Source: [`ormaos-examples/use-cases/ml-training`](https://github.com/ormaos/ormaos-examples/tree/71805f2fcb9843ff6d703bf66f6734270ea2ddbe/use-cases/ml-training)
+- Source: [`ormaos-examples/use-cases/ml-training`](https://github.com/ormaos/ormaos-examples/tree/dad9ed93a2b8e0e3fd0d8c760be3c9999c4bd12b/use-cases/ml-training)
 - Guide: [ML training](/python/guides/ml-training/)
 
 ## Run it

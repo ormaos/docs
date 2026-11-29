@@ -17,14 +17,11 @@ Two things come close and are said where they appear: the smallest and the large
 
 ## The command line
 
-The command is recorded by name: the executable, a Python interpreter further along the command, the script path or the module after `-m`, and the names of options. Every other word is a value and is kept as its shape, `<str[N]>`:
+The command is recorded by name: the executable, a Python interpreter further along the command, the script path or the module after `-m`, and the names of options. Every other word is a value and is kept as its shape, `<str[N]>`. Here on `send.py`, a program that takes the options `--token` and `--mode`:
 
-```text
-$ ormaos run -- python job.py --token abc --mode=fast
-$ ormaos show
-...
-command: python job.py --token <str[3]> --mode=<str[4]>
-```
+{% output example="command-line" cmd="ormaos run -- python send.py --token abc --mode=fast" /%}
+
+{% output example="command-line" cmd="ormaos show" /%}
 
 ## Names are recorded
 

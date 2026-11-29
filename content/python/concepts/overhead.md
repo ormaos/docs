@@ -7,12 +7,12 @@ Recording adds work to every call of your code. A program that makes very many s
 
 ## The measurement
 
-The numbers below are from `bench/RESULTS.md` of ormaos-python at the pinned commit, written by `bench/run.py`: {% measured source="../ormaos-python/bench/RESULTS.md" %}N: 20 runs of each row, after 1 discarded, on CPython 3.13.17{% /measured %}. Each time is the whole command, from start to exit, in milliseconds of wall-clock time; with Ormaos it includes starting the CLI and reading the recording back for the summary.
+The numbers below are from `bench/RESULTS.md` of ormaos-python at the pinned commit, written by `bench/run.py` on {% measured source="../ormaos-python/bench/RESULTS.md" %}2026-11-28{% /measured %}, with ormaos-python at commit {% measured source="../ormaos-python/bench/RESULTS.md" %}0881a3df9b5a1dfc16dbc220704274dcf04e8e66{% /measured %} and no uncommitted changes: {% measured source="../ormaos-python/bench/RESULTS.md" %}N: 20 runs of each row, after 1 discarded, on CPython 3.13.17{% /measured %}. Each time is the whole command, from start to exit, in milliseconds of wall-clock time; with Ormaos it includes starting the CLI and reading the recording back for the summary.
 
 | Workload | Without Ormaos | With `ormaos run -- python` | Ratio |
 |---|---|---|---|
-| CPU: 150,000 calls of small pure-Python functions | {% measured source="../ormaos-python/bench/RESULTS.md" %}81.6 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}2798.2 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}x34.28{% /measured %} |
-| I/O: a SQLite file and 200 small files | {% measured source="../ormaos-python/bench/RESULTS.md" %}34.5 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}265.7 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}x7.69{% /measured %} |
+| CPU: 150,000 calls of small pure-Python functions | {% measured source="../ormaos-python/bench/RESULTS.md" %}85.4 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}2711.0 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}x31.76{% /measured %} |
+| I/O: a SQLite file and 200 small files | {% measured source="../ormaos-python/bench/RESULTS.md" %}36.3 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}274.9 ms{% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}x7.57{% /measured %} |
 
 The medians. The CPU workload is the worst case: the cost grows with the number of calls.
 
@@ -20,12 +20,12 @@ The medians. The CPU workload is the worst case: the cost grows with the number 
 
 | Capability set | CPU workload | I/O workload |
 |---|---|---|
-| context only (`ormaos run` around a Python that starts without the recorder) | {% measured source="../ormaos-python/bench/RESULTS.md" %}130.2 ms (x1.59){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}86.3 ms (x2.50){% /measured %} |
-| calls and exceptions (`--no-io`) | {% measured source="../ormaos-python/bench/RESULTS.md" %}2544.4 ms (x31.17){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}138.0 ms (x4.00){% /measured %} |
-| calls, exceptions and path | {% measured source="../ormaos-python/bench/RESULTS.md" %}2741.4 ms (x33.58){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}141.7 ms (x4.10){% /measured %} |
-| calls, exceptions and io (the default) | {% measured source="../ormaos-python/bench/RESULTS.md" %}2798.2 ms (x34.28){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}265.7 ms (x7.69){% /measured %} |
+| context only (`ormaos run` around a Python that starts without the recorder) | {% measured source="../ormaos-python/bench/RESULTS.md" %}143.4 ms (x1.68){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}95.2 ms (x2.62){% /measured %} |
+| calls and exceptions (`--no-io`) | {% measured source="../ormaos-python/bench/RESULTS.md" %}2573.7 ms (x30.15){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}149.1 ms (x4.10){% /measured %} |
+| calls, exceptions and path | {% measured source="../ormaos-python/bench/RESULTS.md" %}2768.6 ms (x32.44){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}152.2 ms (x4.19){% /measured %} |
+| calls, exceptions and io (the default) | {% measured source="../ormaos-python/bench/RESULTS.md" %}2711.0 ms (x31.76){% /measured %} | {% measured source="../ormaos-python/bench/RESULTS.md" %}274.9 ms (x7.57){% /measured %} |
 
-The machine, the spread of the runs (p25 to p75, min to max) and what each recording held are in [bench/RESULTS.md](https://github.com/ormaos/ormaos-python/blob/ac4db102d3465dc4154d403a2c3dc425cfc42a49/bench/RESULTS.md). These are two workloads on one machine; another program has another number of calls per second, and another cost.
+The machine, the spread of the runs (p25 to p75, min to max) and what each recording held are in [bench/RESULTS.md](https://github.com/ormaos/ormaos-python/blob/498f2faac44770935121bc14b5139a0b4842daac/bench/RESULTS.md). These are two workloads on one machine; another program has another number of calls per second, and another cost.
 
 ## Recording less
 
@@ -37,5 +37,5 @@ The machine, the spread of the runs (p25 to p75, min to max) and what each recor
 ## Other costs
 
 - Describing data reads the whole of a DataFrame or array at every call that receives or returns it, bounded by size and by time per process (see [Limits](/python/reference/limits/)).
-- `tree`, `exceptions`, `io`, `path` and `diff` load the whole recording to answer.
-- `ormaos run` runs three read-only git commands before the command, and waits up to one second at the end for Python processes that are still alive.
+- `tree`, `exceptions`, `io`, `logs`, `path` and `diff` load the whole recording to answer.
+- `ormaos run` runs up to four read-only git commands before the command (`git diff HEAD` only when the tree has uncommitted changes), and waits up to one second at the end for Python processes that are still alive.

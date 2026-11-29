@@ -23,7 +23,7 @@ ormaos run -- python job.py
 
 {% output example="order-sync" cmd="ormaos tree r1 --function check_order --limit 5" /%}
 
-36 orders were checked, and 6 checks raised. The calls of the step after it:
+36 orders were checked, and 6 checks raised. The calls of `sync_orders`, the step that calls it:
 
 {% output example="order-sync" cmd="ormaos tree r1:c130 --depth 1 --limit 4" /%}
 
@@ -41,12 +41,14 @@ The level of the job's logger dropped all eight records, `INFO` and `WARNING`: n
 
 ## The next night
 
-Recordings are numbered; `ormaos list` shows them, newest first, and `ormaos diff` compares two nights by place in the code:
+Recordings are numbered; `ormaos list` shows them, newest first, and `ormaos diff` compares two nights by place in the code. Here `r3` is a night after a change in `parse.py` that cleans the SKU when a row is read (see the [Quickstart](/python/quickstart/)):
 
 {% output example="order-sync" cmd="ormaos diff r1 r3" /%}
+
+The recordings were made in a copy of `order-sync` that is not a git repository, so the answer has no `code:` line and its last line says that the versions of the code were not compared. In a clone of ormaos-examples, `code:` names the commit and the change in `parse.py`.
 
 ## Notes for jobs
 
 - `.ormaos/` grows with every run; Ormaos deletes nothing. `ormaos status` says how much space it uses.
-- A job killed by the scheduler leaves an `incomplete` recording that can still be read; `ormaos show` says which signal ended it and who sent it.
+- A job killed by the scheduler leaves an `incomplete` recording that can still be read; `ormaos show` says which signal ended it. A signal from outside the program, such as the scheduler's, is said as one the program was not seen sending: Ormaos knows who sent a signal only when the program sent it through `multiprocessing`, `subprocess` or `os.kill`.
 - The version of the code is recorded when the job runs inside a git repository.

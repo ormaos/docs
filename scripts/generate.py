@@ -230,10 +230,11 @@ def order_sync(examples: Path, env: dict[str, str]) -> Session:
     s.run("ormaos run --path job.py:sync_orders -- python job.py")
     s.read("ormaos path r2")
     s.read("ormaos path r2:e1 --limit 12")
-    # The fix that the README of ormaos-python describes, then a third run.
+    # The change of parse.py that the README of ormaos-python describes,
+    # then a third run.
     parse = folder / "parse.py"
     text = parse.read_text()
-    assert 'sku=row["sku"],' in text, "parse.py no longer has the line to fix"
+    assert 'sku=row["sku"],' in text, "parse.py no longer has the line to change"
     parse.write_text(text.replace('sku=row["sku"],', 'sku=row["sku"].strip().upper(),'))
     s.run("./reset.sh", shell_only=True)
     s.run("ormaos run -- python job.py")
@@ -379,6 +380,7 @@ def exit_codes(env: dict[str, str]) -> Session:
         "ormaos run -- ./not-executable",
         "ormaos run --only calls,nothing -- python ok.py",
         "ormaos run",
+        "ormaos list",
         "ormaos show r1",
         "ormaos show r9",
         "ormaos tree r1:c999",
@@ -390,6 +392,24 @@ def exit_codes(env: dict[str, str]) -> Session:
         s.run(cmd)
     s.run("ormaos show r9 --json")
     s.run("ormaos tree --limit 0 --json")
+    return s
+
+
+def command_line(env: dict[str, str]) -> Session:
+    """A program that takes options, to show how the command line is kept."""
+    folder = WORK / "run" / "command-line"
+    folder.mkdir(parents=True)
+    (folder / "send.py").write_text(
+        "import argparse\n"
+        "parser = argparse.ArgumentParser()\n"
+        "parser.add_argument('--token')\n"
+        "parser.add_argument('--mode')\n"
+        "args = parser.parse_args()\n"
+        "print('sent')\n"
+    )
+    s = Session("command-line", folder, env)
+    s.run("ormaos run -- python send.py --token abc --mode=fast")
+    s.read("ormaos show")
     return s
 
 
@@ -475,8 +495,10 @@ def type_of(value: Any) -> str:
 IDENT = re.compile(r"^[a-z_][a-z0-9_]*$")
 
 
-def infer(values: list[Any]) -> dict[str, Any]:
-    """A JSON Schema that every one of the values satisfies."""
+def infer(values: list[Any], fields: bool = False) -> dict[str, Any]:
+    """A JSON Schema that every one of the values satisfies. With `fields`,
+    an object is a set of named fields, never a mapping keyed by data: the
+    top level of a document is."""
     types = sorted({type_of(v) for v in values})
     if "integer" in types and "number" in types:
         types.remove("integer")
@@ -490,9 +512,9 @@ def infer(values: list[Any]) -> dict[str, Any]:
             for v in of_type:
                 for k, item in v.items():
                     keys.setdefault(k, []).append(item)
-            data_keys = any(not IDENT.match(k) for k in keys) or (
+            data_keys = not fields and (any(not IDENT.match(k) for k in keys) or (
                 len(keys) > 16 and len({frozenset(v) for v in of_type}) > 1
-            )
+            ))
             if data_keys and keys:
                 branch["additionalProperties"] = infer([x for xs in keys.values() for x in xs])
             elif keys:
@@ -538,7 +560,7 @@ def schemas(docs: list[tuple[str, Any]], version: str) -> dict[str, dict[str, An
                 f"{len(values)} real documents: a field is required when every one had it."
             ),
         }
-        schema.update(infer(values))
+        schema.update(infer(values, fields=True))
         out[kind] = schema
     return out
 
@@ -572,6 +594,7 @@ def build(out: Path) -> None:
     for name in USE_CASES:
         sessions.append(use_case(name, examples, env))
     sessions.append(exit_codes(env))
+    sessions.append(command_line(env))
 
     cli = json.loads(sh([str(venv / "bin" / "python"), "-c", DUMP_PARSER],
                         capture_output=True, env=env).stdout)

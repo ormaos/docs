@@ -45,4 +45,4 @@ It loses the events it had not written yet: at most 256 records, or what arrived
 
 ## Reading
 
-`show`, `list`, `status` and the summary read a recording line by line and keep no call in memory. `tree`, `exceptions`, `io`, `path` and `diff` load the whole recording.
+`show`, `list`, `status` and the summary read a recording line by line and keep no call in memory. `tree`, `exceptions`, `io`, `logs`, `path` and `diff` load the whole recording.

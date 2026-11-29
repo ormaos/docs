@@ -47,5 +47,5 @@ The command's own, always. 128 plus the signal number when a signal ended it; `1
 
 ## Before and after the command
 
-- Before: three read-only git commands in the working directory (`rev-parse`, `status`, `diff`), to know which code ran. See [Recording](/python/concepts/recording/).
+- Before: up to four read-only git commands in the working directory (`rev-parse` twice, `status`, and `diff HEAD` when the tree has uncommitted changes), to know which code ran. See [Recording](/python/concepts/recording/).
 - After: it waits up to one second for Python processes of the recording that are still alive, then reads the recording to print the summary.

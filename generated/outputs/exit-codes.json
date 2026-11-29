@@ -42,6 +42,12 @@
     "stderr": "usage: ormaos [-h] [--version] <verb> ...\normaos: error: run needs a command: ormaos run -- <command> [args...]\n"
   },
   {
+    "cmd": "ormaos list",
+    "exit": 0,
+    "stdout": "5 recordings in .ormaos, newest first\nr5  2026-11-27 12:00:00  complete  exit 126  0 processes, 0 calls, 0 exceptions (0 swallowed)  ./not-executable\nr4  2026-11-27 12:00:00  complete  exit 127  0 processes, 0 calls, 0 exceptions (0 swallowed)  no-such-program\nr3  2026-11-27 12:00:00  incomplete  exit 143 (signal 15)  …  1 process, 1 call, 0 exceptions (0 swallowed)  python term.py\nr2  2026-11-27 12:00:00  complete  exit 3  …  1 process, 1 call, 1 exception (0 swallowed)  python three.py\nr1  2026-11-27 12:00:00  complete  exit 0  …  1 process, 1 call, 0 exceptions (0 swallowed)  python ok.py\nnext: ormaos show r5 | ormaos show r4 | ormaos show r3 | ormaos diff r4 r5\n",
+    "stderr": ""
+  },
+  {
     "cmd": "ormaos show r1",
     "exit": 0,
     "stdout": "r1 exit 0 in …: 1 Python process, 1 call, 0 exceptions (0 swallowed, 0 uncaught)\ncommand: python ok.py\ncode: git commit not read (the working directory is not inside a git repository)\nnever recorded: values, and 20 more kinds of things (`ormaos show --full` lists them with the reason)\nnext: ormaos tree r1:c1\n",

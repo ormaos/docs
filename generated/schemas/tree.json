@@ -4,187 +4,524 @@
   "title": "ormaos tree document",
   "description": "The JSON document of kind `tree` that ormaos 0.0.1 prints with --json (tree). Inferred from 26 real documents: a field is required when every one had it.",
   "type": "object",
-  "additionalProperties": {
-    "anyOf": [
-      {
-        "type": "array",
-        "items": {
-          "anyOf": [
-            {
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "ancestors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "fn": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "address",
+          "file",
+          "fn",
+          "line"
+        ]
+      }
+    },
+    "by_fn": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "calls_below_root": {
+      "type": "integer"
+    },
+    "depth": {
+      "type": "integer"
+    },
+    "filter": {
+      "type": "object",
+      "properties": {
+        "file_glob": {
+          "type": "null"
+        },
+        "function": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file_glob",
+        "function"
+      ]
+    },
+    "kind": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "looked_at": {
+      "type": "integer"
+    },
+    "matched": {
+      "type": "integer"
+    },
+    "matches_not_shown": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "args": {
+            "type": "object",
+            "additionalProperties": {
               "type": "object",
-              "additionalProperties": {
-                "anyOf": [
-                  {
-                    "type": "array",
-                    "items": {
+              "properties": {
+                "cols": {
+                  "type": "integer"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "dtype": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "nulls": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "dtype",
+                      "name",
+                      "nulls"
+                    ]
+                  }
+                },
+                "device": {
+                  "type": "string"
+                },
+                "dtype": {
+                  "type": "string"
+                },
+                "health": {
+                  "type": "object",
+                  "properties": {
+                    "inf": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "nan": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "inf",
+                    "max",
+                    "min",
+                    "nan"
+                  ]
+                },
+                "items": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                },
+                "keys": {
+                  "type": "object",
+                  "properties": {
+                    "str": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "str"
+                  ]
+                },
+                "len": {
+                  "type": "integer"
+                },
+                "rows": {
+                  "type": "integer"
+                },
+                "shape": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "anyOf": [
+                    {
                       "type": "object",
                       "properties": {
-                        "address": {
-                          "type": "string"
-                        },
-                        "count": {
+                        "id": {
                           "type": "integer"
                         },
-                        "status": {
-                          "type": "string"
-                        },
-                        "type": {
+                        "text": {
                           "type": "string"
                         }
                       },
                       "required": [
-                        "address",
-                        "count",
-                        "status",
-                        "type"
+                        "id",
+                        "text"
                       ]
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "values": {
+                  "type": "object",
+                  "properties": {
+                    "int": {
+                      "type": "integer"
+                    },
+                    "list": {
+                      "type": "integer"
+                    },
+                    "str": {
+                      "type": "integer"
                     }
                   },
-                  {
-                    "type": "null"
+                  "required": [
+                    "str"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "calls_below": {
+            "type": "integer"
+          },
+          "depth": {
+            "type": "integer"
+          },
+          "duration_s": {
+            "type": "number"
+          },
+          "file": {
+            "type": "string"
+          },
+          "fn": {
+            "type": "string"
+          },
+          "handled_here": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "count",
+                "status",
+                "type"
+              ]
+            }
+          },
+          "io": {
+            "type": "integer"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "logs": {
+            "type": "integer"
+          },
+          "out": {
+            "type": "string"
+          },
+          "process": {
+            "type": "integer"
+          },
+          "ret": {
+            "type": "object",
+            "properties": {
+              "cols": {
+                "type": "integer"
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "dtype": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "nulls": {
+                      "type": "integer"
+                    }
                   },
-                  {
+                  "required": [
+                    "dtype",
+                    "name",
+                    "nulls"
+                  ]
+                }
+              },
+              "device": {
+                "type": "string"
+              },
+              "dtype": {
+                "type": "string"
+              },
+              "health": {
+                "type": "object",
+                "properties": {
+                  "inf": {
+                    "type": "integer"
+                  },
+                  "max": {
                     "type": "number"
                   },
-                  {
-                    "type": "object",
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "array",
-                          "items": {
-                            "anyOf": [
-                              {
-                                "type": "integer"
-                              },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "dtype": {
-                                    "type": "string"
-                                  },
-                                  "name": {
-                                    "type": "string"
-                                  },
-                                  "nulls": {
-                                    "type": "integer"
-                                  }
-                                },
-                                "required": [
-                                  "dtype",
-                                  "name",
-                                  "nulls"
-                                ]
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "type": "boolean"
-                        },
-                        {
-                          "type": "integer"
-                        },
-                        {
-                          "type": "object",
-                          "additionalProperties": {
-                            "anyOf": [
-                              {
-                                "type": "array",
-                                "items": {
-                                  "anyOf": [
-                                    {
-                                      "type": "integer"
-                                    },
-                                    {
-                                      "type": "object",
-                                      "properties": {
-                                        "dtype": {
-                                          "type": "string"
-                                        },
-                                        "name": {
-                                          "type": "string"
-                                        },
-                                        "nulls": {
-                                          "type": "integer"
-                                        }
-                                      },
-                                      "required": [
-                                        "dtype",
-                                        "name",
-                                        "nulls"
-                                      ]
-                                    }
-                                  ]
-                                }
-                              },
-                              {
-                                "type": "number"
-                              },
-                              {
-                                "type": "object",
-                                "additionalProperties": {
-                                  "type": [
-                                    "number",
-                                    "string"
-                                  ]
-                                }
-                              },
-                              {
-                                "type": "string"
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "type": "string"
-                        }
-                      ]
-                    }
+                  "min": {
+                    "type": "number"
                   },
-                  {
-                    "type": "string"
+                  "nan": {
+                    "type": "integer"
                   }
+                },
+                "required": [
+                  "inf",
+                  "max",
+                  "min",
+                  "nan"
                 ]
-              }
-            },
-            {
-              "type": "string"
-            }
-          ]
-        }
-      },
-      {
-        "type": "integer"
-      },
-      {
-        "type": "null"
-      },
-      {
-        "type": "object",
-        "additionalProperties": {
-          "anyOf": [
-            {
-              "type": "array",
+              },
               "items": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "keys": {
+                "type": "object",
+                "properties": {
+                  "str": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "str"
+                ]
+              },
+              "len": {
+                "type": "integer"
+              },
+              "nonfinite": {
+                "type": "boolean"
+              },
+              "rows": {
+                "type": "integer"
+              },
+              "shape": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "type": {
                 "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "properties": {
+                  "list": {
+                    "type": "integer"
+                  },
+                  "str": {
+                    "type": "integer"
+                  },
+                  "type": {
+                    "type": "integer"
+                  }
+                }
               }
             },
-            {
+            "required": [
+              "type"
+            ]
+          },
+          "task": {
+            "type": "integer"
+          },
+          "thread": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "address",
+          "args",
+          "calls_below",
+          "depth",
+          "duration_s",
+          "file",
+          "fn",
+          "line",
+          "out",
+          "process",
+          "thread"
+        ]
+      }
+    },
+    "not_shown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "by_fn": {
+            "type": "object",
+            "additionalProperties": {
               "type": "integer"
-            },
-            {
-              "type": "null"
-            },
-            {
-              "type": "string"
             }
-          ]
+          },
+          "not_shown": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "parent": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "raised": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "by_fn",
+          "not_shown",
+          "offset",
+          "parent",
+          "raised",
+          "total"
+        ]
+      }
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
-      {
-        "type": "string"
-      }
-    ]
-  }
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "raised": {
+      "type": "integer"
+    },
+    "recording": {
+      "type": "string"
+    },
+    "root": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "ancestors",
+    "depth",
+    "kind",
+    "limit",
+    "next",
+    "next_commands",
+    "nodes",
+    "not_shown",
+    "offset",
+    "program_data",
+    "recording",
+    "root",
+    "version"
+  ]
 }

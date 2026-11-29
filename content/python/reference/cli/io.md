@@ -11,7 +11,7 @@ The I/O is grouped by what was done and by the line of your code that caused it,
 
 | Kind | Recorded | Never recorded |
 |---|---|---|
-| `sqlite` | the connection (the path of the database), each statement with every literal replaced by `?`, the table | parameters, literals, rows |
+| `sqlite` | the connection (the path of the database), each statement with every literal replaced by `?`, the table | parameters, literals, rows, the key of `PRAGMA key`, `rekey`, `hexkey`, `hexrekey` and of `ATTACH ... KEY`, also when it is written as a bare word |
 | `file` | `open` with the path and the mode; `read` and `write` when Python code calls them on the file | contents, sizes |
 | `subprocess` | a program started with `subprocess` or `os.exec*`/`os.posix_spawn`: its name and how many arguments; `os.system` as `system shell`, `os.fork` as `fork` | arguments, environment, output, the shell command |
 | `http` | method, scheme, host, port, path, status and duration, for `http.client` (so also `urllib`, `requests`, `urllib3`) and `httpx` | query string, user and password of the URL, `;parameters`, fragment, headers, bodies |

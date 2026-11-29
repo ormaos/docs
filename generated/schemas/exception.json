@@ -4,120 +4,281 @@
   "title": "ormaos exception document",
   "description": "The JSON document of kind `exception` that ormaos 0.0.1 prints with --json (exceptions). Inferred from 7 real documents: a field is required when every one had it.",
   "type": "object",
-  "additionalProperties": {
-    "anyOf": [
-      {
-        "type": "array",
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "args": {
+      "type": "object",
+      "properties": {
         "items": {
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "address": {
-                  "type": "string"
-                },
-                "file": {
-                  "type": "string"
-                },
-                "fn": {
-                  "type": "string"
-                },
-                "line": {
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "address",
-                "file",
-                "fn",
-                "line"
-              ]
-            },
-            {
-              "type": "string"
+          "type": "object",
+          "properties": {
+            "str": {
+              "type": "integer"
             }
+          },
+          "required": [
+            "str"
           ]
+        },
+        "len": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
-      {
-        "type": "null"
-      },
-      {
-        "type": "number"
-      },
-      {
+      "required": [
+        "len",
+        "type"
+      ]
+    },
+    "handled_at": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "fn": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            },
+            "user_code": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "file",
+            "fn",
+            "line",
+            "user_code"
+          ]
+        }
+      ]
+    },
+    "handled_in": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "kind": {
+      "type": "string"
+    },
+    "left_calls": {
+      "type": "array",
+      "items": {
         "type": "object",
         "properties": {
-          "about": {
+          "address": {
             "type": "string"
-          },
-          "addresses": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "count": {
-            "type": "integer"
-          },
-          "dropped": {
-            "type": "integer"
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "file": {
-            "type": "string"
-          },
-          "first": {
             "type": "string"
           },
           "fn": {
             "type": "string"
           },
-          "items": {
-            "type": "object",
-            "properties": {
-              "str": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "str"
-            ]
-          },
-          "len": {
-            "type": "integer"
-          },
           "line": {
             "type": "integer"
-          },
-          "quoting": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "type": {
+          }
+        },
+        "required": [
+          "address",
+          "file",
+          "fn",
+          "line"
+        ]
+      }
+    },
+    "logs_in_handler": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "dropped": {
+          "type": "integer"
+        },
+        "first": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "dropped",
+        "first"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "message_value": {
+      "type": [
+        "array",
+        "string"
+      ]
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "process": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
             "type": "string"
-          },
-          "user_code": {
-            "type": "boolean"
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         }
       },
-      {
-        "type": "string"
-      }
-    ]
-  }
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "raised_at": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "fn": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "user_code": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "fn",
+        "line",
+        "user_code"
+      ]
+    },
+    "raised_in": {
+      "type": "string"
+    },
+    "recording": {
+      "type": "string"
+    },
+    "same_type_and_handler": {
+      "type": "object",
+      "properties": {
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "addresses",
+        "count"
+      ]
+    },
+    "seen_at": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "fn": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "fn",
+        "line"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "t_s": {
+      "type": "number"
+    },
+    "task": {
+      "type": "integer"
+    },
+    "thread": {
+      "type": "integer"
+    },
+    "type": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "args",
+    "handled_at",
+    "handled_in",
+    "kind",
+    "left_calls",
+    "message",
+    "next",
+    "next_commands",
+    "process",
+    "program_data",
+    "raised_at",
+    "raised_in",
+    "recording",
+    "same_type_and_handler",
+    "seen_at",
+    "status",
+    "t_s",
+    "thread",
+    "type",
+    "version"
+  ]
 }

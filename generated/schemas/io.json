@@ -4,103 +4,250 @@
   "title": "ormaos io document",
   "description": "The JSON document of kind `io` that ormaos 0.0.1 prints with --json (io). Inferred from 13 real documents: a field is required when every one had it.",
   "type": "object",
-  "additionalProperties": {
-    "anyOf": [
-      {
-        "type": "array",
-        "items": {
-          "anyOf": [
-            {
-              "type": "object",
-              "additionalProperties": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "type": "object",
-                    "properties": {
-                      "file": {
-                        "type": "string"
-                      },
-                      "fn": {
-                        "type": "string"
-                      },
-                      "line": {
-                        "type": "integer"
-                      }
-                    },
-                    "required": [
-                      "file",
-                      "fn",
-                      "line"
-                    ]
-                  },
-                  {
-                    "type": "string"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "string"
-            }
-          ]
+  "properties": {
+    "address": {
+      "type": "string"
+    },
+    "by_kind": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "integer"
+        },
+        "http": {
+          "type": "integer"
+        },
+        "sqlite": {
+          "type": "integer"
         }
-      },
-      {
-        "type": "integer"
-      },
-      {
-        "type": "null"
-      },
-      {
+      }
+    },
+    "calls_directly_below": {
+      "type": "array",
+      "items": {
         "type": "object",
         "properties": {
-          "about": {
-            "type": "string"
-          },
-          "address": {
-            "type": "string"
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "file": {
-            "type": [
-              "integer",
-              "string"
-            ]
+          "calls": {
+            "type": "integer"
           },
           "fn": {
             "type": "string"
           },
-          "http": {
+          "io": {
             "type": "integer"
           },
-          "line": {
+          "raised": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "calls",
+          "fn",
+          "io",
+          "raised"
+        ]
+      }
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "fn": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "file",
+              "fn",
+              "line"
+            ]
+          },
+          "calls": {
             "type": "integer"
           },
-          "quoting": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "sqlite": {
+          "count": {
             "type": "integer"
+          },
+          "db": {
+            "type": "integer"
+          },
+          "first": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "io_kind": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "op": {
+            "type": "string"
+          },
+          "out": {
+            "type": "string"
+          },
+          "port": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "scheme": {
+            "type": "string"
+          },
+          "sql": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "table": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "calls",
+          "count",
+          "first",
+          "io_kind",
+          "op",
+          "target"
+        ]
+      }
+    },
+    "io_in_the_call_itself": {
+      "type": "integer"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "kind_filter": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "limit": {
+      "type": "integer"
+    },
+    "next": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_commands": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_shown": {
+      "type": "integer"
+    },
+    "offset": {
+      "type": "integer"
+    },
+    "program_data": {
+      "type": "object",
+      "properties": {
+        "about": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quoting": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         }
       },
-      {
-        "type": "string"
-      }
-    ]
-  }
+      "required": [
+        "about",
+        "fields",
+        "quoting"
+      ]
+    },
+    "recording": {
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "fn": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "address",
+            "file",
+            "fn",
+            "line"
+          ]
+        }
+      ]
+    },
+    "total": {
+      "type": "integer"
+    },
+    "version": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "address",
+    "by_kind",
+    "groups",
+    "kind",
+    "kind_filter",
+    "limit",
+    "next",
+    "next_commands",
+    "not_shown",
+    "offset",
+    "program_data",
+    "recording",
+    "scope",
+    "total",
+    "version"
+  ]
 }

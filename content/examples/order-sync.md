@@ -5,7 +5,7 @@ description: A job that applies orders to an inventory in SQLite and prints sync
 
 A job that reads orders from a CSV file, checks each one, and applies it to an inventory in SQLite. It prints `sync finished: OK`. It is the demo of the README of ormaos-python, and the program of the [Quickstart](/python/quickstart/).
 
-- Source: [`ormaos-examples/order-sync`](https://github.com/ormaos/ormaos-examples/tree/71805f2fcb9843ff6d703bf66f6734270ea2ddbe/order-sync)
+- Source: [`ormaos-examples/order-sync`](https://github.com/ormaos/ormaos-examples/tree/dad9ed93a2b8e0e3fd0d8c760be3c9999c4bd12b/order-sync)
 - Guide: [Scheduled job](/python/guides/scheduled-job/)
 
 ## Run it
@@ -43,3 +43,5 @@ ormaos run -- python job.py
 `./reset.sh` runs before each of them.
 
 {% output example="order-sync" cmd="ormaos diff r1 r3" /%}
+
+The recordings were made in a copy of `order-sync` that is not a git repository, so the answer has no `code:` line and its last line says that the versions of the code were not compared. In a clone of ormaos-examples, `code:` names the commit and the change in `parse.py`.

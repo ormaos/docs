@@ -11,6 +11,8 @@ Each recording has a state: `complete`, `incomplete` (a process ended without wr
 
 {% output example="notebook" cmd="ormaos list" /%}
 
+A recording that cannot be read is listed after the others, with the reason, and the others are still listed: `r1  cannot be read (in the header of run.jsonl, ...)` for a `run.jsonl` with a part that is not in the form this version writes, or the name of the error (`PermissionError`). In `--json` it is in `unreadable`, with `recording` and `reason`.
+
 ## Arguments
 
 ### `--limit N`

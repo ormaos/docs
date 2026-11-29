@@ -51,7 +51,7 @@ ormaos run --only context,exceptions,io -- python train.py
 
 ## Notes for ML code
 
-- Health (NaN, inf, smallest, largest) is computed on the CPU only: for a tensor on another device it is not computed, because the tensor would be copied. Shape, dtype and device are always there.
+- Health (NaN, inf, smallest, largest) is computed on the CPU only: for a tensor on another device it is not computed, because counting NaN and inf there would make that device do work the program did not ask for, and wait for it. Shape, dtype and device are always there.
 - Health is not computed for an array of more than 1,000,000 elements, while `torch.jit` traces, or after the counting has taken 2 seconds in one process. Each is said in `not_collected`.
 - The smallest and the largest number are numbers of your data; they are the only ones written.
 - Worker processes started with `multiprocessing` (a `DataLoader` with workers, for example) are processes of the same recording; `ormaos show --full` lists each one and how it ended.

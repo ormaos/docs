@@ -23,11 +23,9 @@ An address never changes: reading a recording again gives the same addresses. It
 
 ## Matching across recordings
 
-`ormaos diff` never matches by address. It matches by code origin (file, function, line) and by order among the events at the same place, and prints the addresses of both sides:
+`ormaos diff` never matches by address. It matches by code origin (file, function, line) and by order among the events at the same place, and prints the addresses of both sides, here `[r1:c167 r3:c167]` for `check_order`:
 
-```text
-check_order at validate.py:47: 36 calls in both; 6 raised in r1, none in r3; call 7 raised in r1 and returned in r3  [r1:c161 r3:c167]
-```
+{% output example="order-sync" cmd="ormaos diff r1 r3" lines="1-5" /%}
 
 ## Every answer ends with addresses
 

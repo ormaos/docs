@@ -13,7 +13,7 @@ Names and shapes: file paths, function, class and exception names, SQL statement
 
 ## What it never holds, by default
 
-Arguments, results, exception messages, environment values, the values on the command line, SQL parameters and literals, file contents, request headers and bodies, URL query strings, the arguments and formatted message of a logging record, the cells of a DataFrame, the numbers of a tensor (except the smallest and largest of an array).
+Arguments, results, exception messages, environment values, the values on the command line, SQL parameters and literals (also the key of `PRAGMA key`, `rekey`, `hexkey`, `hexrekey` and of `ATTACH ... KEY`, written as a bare word or not), file contents, request headers and bodies, URL query strings, the arguments and formatted message of a logging record, the cells of a DataFrame, the numbers of a tensor (except the smallest and largest of an array).
 
 ## With `--values`
 
