@@ -2,7 +2,7 @@
 
 The documentation site of [Ormaos](https://ormaos.com), served at https://docs.ormaos.com.
 
-Ormaos records what happened inside a Python execution and shows it to a developer and to their coding agent. These docs describe [ormaos-python](https://github.com/ormaos/ormaos-python) and [ormaos-examples](https://github.com/ormaos/ormaos-examples) at the commits pinned in [`sources.json`](sources.json). Every command output on the site comes from running the real command line at those commits.
+Ormaos records and shows what happened inside your Python execution — the runtime context for your agent and for you. These docs describe [ormaos-python](https://github.com/ormaos/ormaos-python) and [ormaos-examples](https://github.com/ormaos/ormaos-examples) at the commits pinned in [`sources.json`](sources.json). Every command output on the site comes from running the real command line at those commits.
 
 ## Build
 

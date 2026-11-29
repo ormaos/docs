@@ -1,7 +1,7 @@
 ---
 title: Ormaos documentation
 nav: Overview
-description: Ormaos records what happened inside a Python execution and shows it to you and to your coding agent, one short answer at a time.
+description: Ormaos records and shows what happened inside your Python execution — the runtime context for your agent and for you.
 ---
 
 You put `ormaos run --` in front of a command. The program runs unchanged, with its own output and its own exit code, and a recording of what it did is saved next to it in `.ormaos/`: the calls of your code, every exception (also the ones that were caught and never shown), the I/O, the logging records (also the ones the level dropped), what each DataFrame and tensor looked like, and what could not be recorded.
