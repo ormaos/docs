@@ -9,7 +9,8 @@ Public, Apache 2.0.
 ## How it is built
 
 - `content/` holds the pages, in Markdoc (`.md`). The folders follow the repositories (`content/python/`, `content/examples/`); `nav.json` orders the pages by task.
-- `build.mjs` turns them into `dist/`: for every page `/<path>/` (HTML) and `/<path>.md` (plain Markdown), plus `/llms.txt`, `/llms-full.txt`, `/<section>/llms.txt`, `/schemas/*.json` and the Pagefind index. Highlighting is done by Shiki at build time. There is no framework; the client JavaScript is search, copy buttons and the theme switch, and every page reads without it.
+- `build.mjs` turns them into `dist/`: for every page `/<path>/` (HTML) and `/<path>.md` (plain Markdown), plus `/llms.txt`, `/llms-full.txt`, `/<section>/llms.txt`, `/schemas/*.json`, `/onboard.txt` and the Pagefind index. Highlighting is done by Shiki at build time. There is no framework; the client JavaScript is search, copy buttons (also "Onboard your agent", a link to its page without JavaScript) and the theme switch, and every page reads without it.
+- `content/onboard.txt` is the prompt of "Onboard your agent", the single source for every site: `/onboard.txt` (text/plain, `Access-Control-Allow-Origin: https://ormaos.com` in `static/_headers`), the page `/python/agents/onboard/`, the button in the top bar. The build fails when an `ormaos <verb> --flag` in it is not in `generated/cli.json`.
 - `scripts/generate.py` (Python, run locally and in CI, not on Cloudflare Pages) takes the pinned commits, runs the real `ormaos` command line on the example programs and writes `generated/`: the outputs of the commands, the parser of the CLI (every verb and flag), the JSON Schemas of every `--json` document. `generated/` is committed.
 - Cloudflare Pages runs `npm ci && npm run build` and serves `dist/`. `functions/_middleware.js` answers `Accept: text/markdown` with the `.md` of a page.
 

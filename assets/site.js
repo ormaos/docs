@@ -67,6 +67,63 @@
     });
   }
 
+  // ---------------------------------------------------------- onboard
+  // "Onboard your agent" copies /onboard.txt; without the clipboard it stays a
+  // link to the page that shows the prompt.
+  var onboardText = null;
+  function onboardFetch(url) {
+    if (!onboardText) {
+      onboardText = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      });
+      onboardText.catch(function () { onboardText = null; });
+    }
+    return onboardText;
+  }
+  function onboardDone(link) {
+    var status = link.querySelector(".onboard-status");
+    if (!status) {
+      status = document.createElement("span");
+      status.className = "onboard-status";
+      status.setAttribute("role", "status");
+      link.appendChild(status);
+    }
+    status.textContent = "Copied: paste it into your coding agent";
+    status.classList.add("shown");
+    link.classList.add("done");
+    clearTimeout(status.timer);
+    status.timer = setTimeout(function () {
+      status.classList.remove("shown");
+      link.classList.remove("done");
+    }, 2600);
+  }
+  if (window.fetch && navigator.clipboard && window.isSecureContext) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-onboard]"), function (link) {
+      var url = link.getAttribute("data-onboard");
+      link.setAttribute("role", "button");
+      link.addEventListener("pointerenter", function () { onboardFetch(url).catch(function () {}); });
+      link.addEventListener("focus", function () { onboardFetch(url).catch(function () {}); });
+      link.addEventListener("click", function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var text = onboardFetch(url);
+        var write;
+        try {
+          // A promise in the ClipboardItem keeps the click's permission in Safari.
+          write = window.ClipboardItem && navigator.clipboard.write
+            ? navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then(function (t) { return new Blob([t], { type: "text/plain" }); }) })])
+            : Promise.reject();
+        } catch (err) {
+          write = Promise.reject(err);
+        }
+        write
+          .catch(function () { return text.then(function (t) { return navigator.clipboard.writeText(t); }); })
+          .then(function () { onboardDone(link); }, function () { location.href = link.href; });
+      });
+    });
+  }
+
   // ---------------------------------------------------------- drawer
   var drawer = document.getElementById("drawer");
   if (drawer) {

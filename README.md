@@ -12,7 +12,7 @@ npm run build      # writes dist/
 npm run serve      # serves dist/ at http://localhost:8788
 ```
 
-For every page the build writes `/<path>/` (HTML) and `/<path>.md` (Markdown), and also `/llms.txt`, `/llms-full.txt`, `/<section>/llms.txt` and `/schemas/*.json`.
+For every page the build writes `/<path>/` (HTML) and `/<path>.md` (Markdown), and also `/llms.txt`, `/llms-full.txt`, `/<section>/llms.txt`, `/schemas/*.json` and `/onboard.txt`.
 
 ## The outputs
 
@@ -28,6 +28,7 @@ Needs Linux, git and [uv](https://docs.astral.sh/uv/). `generated/` is committed
 | Path | What |
 |---|---|
 | `content/` | the pages, in [Markdoc](https://markdoc.dev); folders follow the repositories |
+| `content/onboard.txt` | the prompt a user pastes into their coding agent: served as `/onboard.txt` (readable from https://ormaos.com), shown on `/python/agents/onboard/`, copied by the button "Onboard your agent"; the build fails when an `ormaos` command in it is not in the parser |
 | `nav.json` | the navigation, by task |
 | `build.mjs` | the build |
 | `assets/`, `static/` | CSS, the client script, icons |

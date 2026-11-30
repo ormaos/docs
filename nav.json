@@ -7,6 +7,7 @@
     "title": "For agents",
     "pages": [
       "/python/agents/",
+      "/python/agents/onboard/",
       "/python/agents/reading-order/",
       "/python/agents/addresses/",
       "/python/agents/json/",

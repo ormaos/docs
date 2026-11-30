@@ -51,6 +51,53 @@ for (const f of fs.readdirSync(path.join(GENERATED, "schemas"))) {
 }
 const nav = readJson(path.join(ROOT, "nav.json"));
 
+// ------------------------------------------------------------------ onboarding prompt
+
+// content/onboard.txt is the prompt a user pastes into their coding agent, the
+// single source of /onboard.txt, of the page that shows it and of the button
+// "Onboard your agent". Every `ormaos ...` in it must be a verb and flags of
+// the parser at the pinned commit.
+const ONBOARD_FILE = path.join(CONTENT, "onboard.txt");
+const ONBOARD_PAGE = "/python/agents/onboard/";
+let onboard = "";
+if (!fs.existsSync(ONBOARD_FILE)) fail(ONBOARD_FILE, null, "missing: the prompt of /onboard.txt");
+else {
+  onboard = fs.readFileSync(ONBOARD_FILE, "utf8").replace(/\r\n/g, "\n").replace(/\n+$/, "") + "\n";
+  if (!onboard.trim()) fail(ONBOARD_FILE, null, "empty");
+  checkCommands(ONBOARD_FILE, onboard);
+}
+function checkCommands(file, text) {
+  const top = new Set(cli.arguments.flatMap((a) => a.flags));
+  const anyFlag = new Set([...top, ...cli.verbs.flatMap((v) => v.arguments.flatMap((a) => a.flags))]);
+  text.split("\n").forEach((line, i) => {
+    // A flag on its own (`--json`, with --values) is a flag of some verb; code
+    // of other tools (`uv venv -p 3.13 .venv`) is left out.
+    const own = line.replace(/`(?!-|ormaos\b)[^`]*`/g, " ").replace(/https?:\/\/\S+/g, " ");
+    for (const m of own.matchAll(/(?<![\w-])--[a-z][\w-]*/g)) {
+      if (!anyFlag.has(m[0])) fail(file, i + 1, `${m[0]}: no verb of ormaos has this flag in generated/cli.json`);
+    }
+    // A command ends at a backtick, a quote, a pipe, ; & > or ) .
+    for (const m of line.matchAll(/(?<![\w.\/-])ormaos[ \t]+([^`'"|;&>)\n]*)/g)) {
+      const tokens = m[1].trim().split(/\s+/).map((t) => t.replace(/[.,:;]+$/, "")).filter(Boolean);
+      const where = `\`ormaos ${m[1].trim()}\``;
+      const verbName = tokens[0];
+      if (top.has(verbName)) continue;
+      const verb = cli.verbs.find((v) => v.name === verbName);
+      if (!verb) {
+        fail(file, i + 1, `${where}: no verb "${verbName}" in generated/cli.json (write the product as Ormaos, the command as ormaos <verb>)`);
+        continue;
+      }
+      const flags = new Set(verb.arguments.flatMap((a) => a.flags));
+      for (const t of tokens.slice(1)) {
+        if (t === "--") break; // the rest is the recorded command
+        if (!/^-/.test(t) || /^-\d/.test(t)) continue;
+        const flag = t.split("=")[0];
+        if (!flags.has(flag)) fail(file, i + 1, `${where}: ormaos ${verbName} has no flag ${flag} in generated/cli.json`);
+      }
+    }
+  });
+}
+
 // ------------------------------------------------------------------ pages
 
 function walk(dir) {
@@ -192,7 +239,7 @@ function checkMeasured(page) {
 
 // Every internal link resolves: to a page, a page's .md, a heading of it, or
 // a file the build writes.
-const files = new Set(["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/robots.txt"]);
+const files = new Set(["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/robots.txt", "/onboard.txt"]);
 for (const k of Object.keys(schemas)) files.add(`/schemas/${k}.json`);
 // The folders that get an llms.txt of their own.
 const folders = new Set();
@@ -422,6 +469,12 @@ function schemaMarkdown(kind) {
   );
 }
 
+// The button "Onboard your agent": with JavaScript it copies /onboard.txt,
+// without it is a link to the page that shows the prompt.
+function onboardButton(cls = "onboard") {
+  return `<a class="${cls}" href="${ONBOARD_PAGE}" data-onboard="/onboard.txt">Onboard your agent</a>`;
+}
+
 // ------------------------------------------------------------------ Markdoc config
 
 const highlighter = await createHighlighter({
@@ -545,6 +598,19 @@ const config = {
         return placeholder(schemaHtml(node.attributes.kind));
       },
     },
+    onboard: {
+      selfClosing: true,
+      transform() {
+        return placeholder(codeBlock(onboard, "text"));
+      },
+    },
+    "onboard-button": {
+      selfClosing: true,
+      inline: true,
+      transform() {
+        return placeholder(onboardButton());
+      },
+    },
     cards: {
       transform(node, cfg) {
         return new Markdoc.Tag("div", { class: "cards" }, node.transformChildren(cfg));
@@ -584,6 +650,11 @@ function toMarkdown(page) {
   });
   body = body.replace(/\{%\s*cli\s+([^%]*?)\/%\}/g, (_, a) => cliMarkdown(attrsOf(a).verb));
   body = body.replace(/\{%\s*verbs\s*\/%\}/g, () => verbsMarkdown());
+  body = body.replace(/\{%\s*onboard\s*\/%\}/g, () => {
+    const ticks = "`".repeat(Math.max(3, ...[...onboard.matchAll(/`{3,}/g)].map((m) => m[0].length + 1)));
+    return `${ticks}text\n${onboard}${ticks}`;
+  });
+  body = body.replace(/\{%\s*onboard-button\s*\/%\}/g, () => `[Onboard your agent](${ONBOARD_PAGE})`);
   body = body.replace(/\{%\s*schema\s+([^%]*?)\/%\}/g, (_, a) => schemaMarkdown(attrsOf(a).kind));
   body = body.replace(/\{%\s*measured\s+[^%]*%\}([\s\S]*?)\{%\s*\/measured\s*%\}/g, "$1");
   body = body.replace(/\{%\s*(note|limit)([^%]*)%\}\n?([\s\S]*?)\{%\s*\/\1\s*%\}/g, (_, kind, a, inner) => {
@@ -689,6 +760,7 @@ ${page.route === "/404" ? "" : `<link rel="canonical" href="${SITE}${page.route}
       <div id="search-results" class="search-results" role="listbox" hidden></div>
     </div>
     <div class="topbar-links">
+      ${onboardButton("onboard onboard-top")}
       <a href="https://ormaos.com/demo/">Demo</a>
       <a href="/llms.txt" class="hide-narrow">llms.txt</a>
       <a href="https://ormaos.com" class="hide-narrow">ormaos.com</a>
@@ -763,13 +835,21 @@ const AGENT_NOTES = [
   "Every recording lists what was not recorded, with the reason (`not collected`); `ormaos show --full` lists all of it.",
 ];
 function llmsList(routes) {
-  return routes.map((r) => `- [${pages.get(r).front.title}](${SITE}${pages.get(r).mdPath}): ${pages.get(r).front.description}`).join("\n");
+  return routes
+    .map((r) => {
+      const p = pages.get(r);
+      let line = `- [${p.front.title}](${SITE}${p.mdPath}): ${p.front.description}`;
+      if (r === ONBOARD_PAGE) line += `\n- [Onboard your agent, as plain text](${SITE}/onboard.txt): the same prompt, exactly, as text/plain.`;
+      return line;
+    })
+    .join("\n");
 }
 let llms = `# Ormaos\n\n> Ormaos records what happened inside a Python execution (calls, exceptions, I/O, logs, data shapes) and shows it, one short answer at a time, to a developer and to their coding agent.\n\n`;
 llms += AGENT_NOTES.map((n) => `- ${n}`).join("\n") + "\n\n";
 llms += `These docs describe ormaos ${versions.ormaos} (ormaos-python ${sources["ormaos-python"].commit.slice(0, 10)}). Each page is also served as Markdown at the URL below, and the whole site is one file at ${SITE}/llms-full.txt.\n`;
 for (const g of nav) llms += `\n## ${g.title}\n\n${llmsList(g.pages)}\n`;
 write("llms.txt", llms);
+write("onboard.txt", onboard);
 write("llms-full.txt", order.map((r) => markdown.get(r)).join("\n\n"));
 
 // /<section>/llms.txt: the pages under each folder.
