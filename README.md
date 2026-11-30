@@ -28,7 +28,7 @@ Needs Linux, git and [uv](https://docs.astral.sh/uv/). `generated/` is committed
 | Path | What |
 |---|---|
 | `content/` | the pages, in [Markdoc](https://markdoc.dev); folders follow the repositories |
-| `content/onboard.txt` | the prompt a user pastes into their coding agent: served as `/onboard.txt` (readable from https://ormaos.com), shown on `/python/agents/onboard/`, copied by the button "Onboard your agent"; the build fails when an `ormaos` command in it is not in the parser |
+| `content/onboard.txt` | the prompt a user pastes into their coding agent: served as `/onboard.txt` (readable from https://ormaos.com), shown on `/python/agents/onboard/`, copied by the button "Onboard your agent"; the build fails when an `ormaos` command in it is not in the parser. ormaos.com and the demo page embed a copy, each checked against https://docs.ormaos.com/onboard.txt (website `tools/check_onboard.py`, ormaos-examples `site/demo/build.py --check`), so a change to the prompt needs both rebuilt |
 | `nav.json` | the navigation, by task |
 | `build.mjs` | the build |
 | `assets/`, `static/` | CSS, the client script, icons |

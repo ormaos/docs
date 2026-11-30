@@ -7,7 +7,7 @@ At the version these docs describe, ormaos does not have:
 
 - **A package on PyPI.** Install from GitHub: `pip install git+https://github.com/ormaos/ormaos-python`.
 - **A stable file format.** Today's is `provisional-0`, and it will be replaced. Read recordings through the verbs and `--json`.
-- **Windows and macOS.** Not tested; it is tested on Linux only.
+- **Windows.** Not tested; it is tested on Linux and macOS, in CI.
 - **Reading commands for a folder other than `./.ormaos`.** `with ormaos.record(root=...)` can write elsewhere; the verbs read only `./.ormaos`.
 - **Line-by-line reading** for `tree`, `exceptions`, `io`, `path` and `diff`: they load the whole recording.
 - **A way to know which signal ended a process that nothing waited for.**

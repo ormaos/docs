@@ -14,6 +14,8 @@ python3 -m venv .venv && .venv/bin/pip install git+https://github.com/ormaos/orm
 source .venv/bin/activate
 ```
 
+If your `python3` is older than 3.12, use [uv](https://docs.astral.sh/uv/) for the third line; it downloads that Python: `uv venv -p 3.13 .venv && uv pip install --python .venv/bin/python git+https://github.com/ormaos/ormaos-python`
+
 `./reset.sh` puts the data back as it was, so that every run starts from the same inventory.
 
 ## Record a run

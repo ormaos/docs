@@ -6,7 +6,7 @@ description: Install ormaos from GitHub into the Python environment that runs yo
 ## Requirements
 
 - Python 3.12 or newer. Ormaos records with `sys.monitoring`, which Python 3.12 added. The package requires it: `pip` and `uv` refuse to install it on an older Python.
-- Linux. Windows and macOS are not tested (see [Not yet](/not-yet/)).
+- Linux and macOS, tested in CI: Python 3.12, 3.13 and 3.14 on Linux, 3.12 and 3.14 on macOS. Windows is not tested (see [Not yet](/not-yet/)).
 - No other package: the `ormaos` package uses only the Python standard library.
 
 ## Install it where your program runs
@@ -23,6 +23,8 @@ In a virtual environment of the project:
 python3 -m venv .venv
 .venv/bin/pip install git+https://github.com/ormaos/ormaos-python
 ```
+
+If your `python3` is older than 3.12, use [uv](https://docs.astral.sh/uv/) for these two commands; it downloads that Python: `uv venv -p 3.13 .venv && uv pip install --python .venv/bin/python git+https://github.com/ormaos/ormaos-python`
 
 With uv:
 
