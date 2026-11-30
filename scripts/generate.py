@@ -633,6 +633,7 @@ def build(out: Path) -> None:
 MEASURED = [
     "ormaos-python/bench/RESULTS.md",
     "ormaos-examples/agent-bench/knows2/README.md",
+    "ormaos-examples/docs/benchmarks.md",
 ]
 
 

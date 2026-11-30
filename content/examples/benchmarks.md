@@ -3,7 +3,7 @@ title: Benchmarks
 description: The agent benchmark of ormaos-examples, in which an agent answers questions about an execution with nothing, with a raw trace, or with an ormaos recording.
 ---
 
-The benchmark `agent-bench/knows2` of ormaos-examples asks: does an agent know what happened in an execution, with nothing but the folder it left, with a raw trace of it, with an Ormaos recording of it, or with an Ormaos recording that also has values? The numbers below are from its README at the pinned commit. The full report, with its limits, is in the repository, and the benchmarks page of ormaos.com is at [ormaos.com/benchmarks](https://ormaos.com/benchmarks/).
+The benchmark `agent-bench/knows2` of ormaos-examples asks: does an agent know what happened in an execution, with nothing but the folder it left, with a raw trace of it, with an Ormaos recording of it, or with an Ormaos recording that also has values? The numbers of the run below are from its README at the pinned commit. The full report, with its limits, is in the repository, and the benchmarks page of ormaos.com is at [ormaos.com/benchmarks](https://ormaos.com/benchmarks/).
 
 ## The run
 
@@ -17,6 +17,12 @@ The benchmark `agent-bench/knows2` of ormaos-examples asks: does an agent know w
 | `ormaos-values` | the recording of `ormaos run --values` | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos-values 0.95 (0.90 to 0.99){% /measured %} | {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}ormaos-values 202, 11, 0{% /measured %} |
 
 The right, null and wrong counts are of the {% measured source="../ormaos-examples/agent-bench/knows2/README.md" %}213 answers of each arm{% /measured %}. The score of a run is the share of the task's kept questions that are right.
+
+## A second agent
+
+The same tasks, questions and arms, run with claude-sonnet-5-5. From the benchmarks page of ormaos.com, as its script wrote it from the two results folders: {% measured source="../ormaos-examples/docs/benchmarks.md" %}claude-sonnet-5-5 with an Ormaos recording (`ormaos`), claude-opus-5-5 with static context (`none`) — right answers: 202 of 213, against 147 of 213; mean score: 0.95 (0.90 to 0.99), against 0.68 (0.54 to 0.82), the two 95% intervals do not overlap; cost of the 27 runs: $1.76, against $2.59 for 27.{% /measured %} The reports of the two runs: [claude-sonnet-5-5](https://github.com/ormaos/ormaos-examples/blob/ecaccccae3d1196216f7c39a89c1bc0d93be9216/agent-bench/harness/results/knows2/claude-code-claude-sonnet-5-5/20261129-204130/report.md) and [claude-opus-5-5](https://github.com/ormaos/ormaos-examples/blob/ecaccccae3d1196216f7c39a89c1bc0d93be9216/agent-bench/harness/results/knows2/claude-code-claude-opus-5-5/20261128-122641/report.md).
+
+The pages of ormaos.com that show the second agent: [The model or the context?](https://ormaos.com/benchmarks/#model), the two agents side by side, arm by arm; and, on the knows2 page, [The run with claude-sonnet-5-5](https://ormaos.com/benchmarks/knows2/#run-claude-code-claude-sonnet-5-5), with its mean score per task, what was expected before it and a run far from the others.
 
 ## How it was made
 
@@ -34,4 +40,4 @@ The README lists them; among them:
 - The oracle and the rule of each question were written by the makers of Ormaos, after reading the questions and before any agent ran.
 - One model, one prompt per arm, one tracer with its default settings.
 
-Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/748761463c461d34e20037c7586b46092cefbd32/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.
+Read the [README of knows2](https://github.com/ormaos/ormaos-examples/blob/ecaccccae3d1196216f7c39a89c1bc0d93be9216/agent-bench/knows2/README.md) for the full method, the dropped question, the grading rules and every limit.

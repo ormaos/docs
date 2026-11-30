@@ -2,8 +2,8 @@
   "ormaos": "0.0.1",
   "python": "3.14.4",
   "platform": "linux",
-  "ormaos-python": "0af96f6fcd701b170b41fb5c4cd78bb6c66f75f6",
-  "ormaos-examples": "748761463c461d34e20037c7586b46092cefbd32",
+  "ormaos-python": "656605aef388b90544e7ad7e9bbb237659e8f51e",
+  "ormaos-examples": "ecaccccae3d1196216f7c39a89c1bc0d93be9216",
   "packages": [
     "annotated-doc==0.0.7",
     "annotated-types==0.8.0",

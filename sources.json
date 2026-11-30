@@ -2,10 +2,10 @@
   "python": "3.14.4",
   "ormaos-python": {
     "repository": "https://github.com/ormaos/ormaos-python",
-    "commit": "0af96f6fcd701b170b41fb5c4cd78bb6c66f75f6"
+    "commit": "656605aef388b90544e7ad7e9bbb237659e8f51e"
   },
   "ormaos-examples": {
     "repository": "https://github.com/ormaos/ormaos-examples",
-    "commit": "748761463c461d34e20037c7586b46092cefbd32"
+    "commit": "ecaccccae3d1196216f7c39a89c1bc0d93be9216"
   }
 }
