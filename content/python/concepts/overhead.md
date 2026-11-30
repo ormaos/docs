@@ -38,4 +38,4 @@ The machine, the spread of the runs (p25 to p75, min to max) and what each recor
 
 - Describing data reads the whole of a DataFrame or array at every call that receives or returns it, bounded by size and by time per process (see [Limits](/python/reference/limits/)).
 - `tree`, `exceptions`, `io`, `logs`, `path` and `diff` load the whole recording to answer.
-- `ormaos run` runs up to four read-only git commands before the command (`git diff HEAD` only when the tree has uncommitted changes), and waits up to one second at the end for Python processes that are still alive.
+- `ormaos run` runs up to four read-only git commands before the command (`rev-parse` twice, `status`, and `diff` only when there are uncommitted changes; three in a clean repository), and waits up to one second at the end for Python processes that are still alive.

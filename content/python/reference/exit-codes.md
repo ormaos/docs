@@ -13,7 +13,7 @@ description: The exit codes of ormaos run and of the reading verbs, each with a 
 | a reading verb, `guide` | `0` | it answered |
 | | `1` | the question has no answer: no such recording or address, no lines recorded for that call (`path`), a recording that cannot be read, a file that cannot be written (`guide --write`) |
 | | `2` | the command line was not understood |
-| | `141` | its stdout was closed before it had written everything (`ormaos tree r1 \| head -3`): it ends there and prints nothing more, with the code a shell reports for a closed pipe (128 plus `SIGPIPE`) |
+| | `141` | the reader closed the pipe before the output ended: it ends there and prints nothing more, with the code a shell reports for a closed pipe (128 plus `SIGPIPE`). With a reader that waits for input, like `head`, that happens only for an output larger than the pipe buffer; a short output piped into `head -3` exits `0` |
 
 With `--json`, the reason of a `1` or a `2` is a JSON document of kind `error` on stdout; without it, the reason is on stderr.
 

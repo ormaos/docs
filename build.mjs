@@ -844,7 +844,7 @@ function llmsList(routes) {
     })
     .join("\n");
 }
-let llms = `# Ormaos\n\n> Ormaos records what happened inside a Python execution (calls, exceptions, I/O, logs, data shapes) and shows it, one short answer at a time, to a developer and to their coding agent.\n\n`;
+let llms = `# Ormaos\n\n> Ormaos records and shows what happened inside your Python execution — the runtime context for your agent and for you.\n\n`;
 llms += AGENT_NOTES.map((n) => `- ${n}`).join("\n") + "\n\n";
 llms += `These docs describe ormaos ${versions.ormaos} (ormaos-python ${sources["ormaos-python"].commit.slice(0, 10)}). Each page is also served as Markdown at the URL below, and the whole site is one file at ${SITE}/llms-full.txt.\n`;
 for (const g of nav) llms += `\n## ${g.title}\n\n${llmsList(g.pages)}\n`;
